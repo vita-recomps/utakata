@@ -23,6 +23,7 @@
 [Installation guide](docs/INSTALLING.md) ·
 [Build from source](docs/BUILDING.md) ·
 [Compatibility](docs/06-compatibility.md) ·
+[Changelog](CHANGELOG.md) ·
 [Report an issue](https://github.com/vita-recomps/utakata/issues)
 
 </div>
@@ -142,6 +143,7 @@ Android, saves, files, command-line options and updating. To build it yourself, 
 
 | Doc | Contents |
 |---|---|
+| [CHANGELOG](CHANGELOG.md) | what changed in each release |
 | [INSTALLING](docs/INSTALLING.md) | for players: requirements, each system, the first start, saves, files, command line |
 | [BUILDING](docs/BUILDING.md) | building from source, installing a game into a build, making a release, the toolchain and tools |
 | [01-research](docs/01-research.md) | the dump, the FADEBABE archives, the eboot measured, prior work |
