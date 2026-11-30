@@ -104,9 +104,16 @@ python -I third_party/recomp/tools/make-setup.py build third_party/recomp/tools/
 ```
 
 Linux and macOS take `setup-linux.json` and `setup-macos.json` (run there,
-with Python 3.12). Pushing a tag `v*` runs `.github/workflows/release.yml`,
-which builds all three archives on GitHub, with their SHA-256 and build
-attestations, into a draft release.
+with Python 3.12). Pushing a tag `v*` runs `.github/workflows/release.yml`.
+Windows, Linux, macOS and Android build in parallel. The desktop jobs wait
+for the APK just before packaging. The draft release contains all four
+downloads, their SHA-256 checksums, and build attestations.
+
+For a build without a release, run **Setup release** manually. Set
+`platforms` to `all` or a comma-separated list such as `windows,linux`.
+Desktop-only runs produce archives without the APK. The workflow caches
+verified downloads and compiler output, limits network steps, and tests
+the runtime and bundled tools before uploading.
 
 ### Before publishing a draft
 
