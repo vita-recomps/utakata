@@ -15,6 +15,7 @@ your computer from **your own dump** of it.
 * [The first start: building the game](#the-first-start-building-the-game)
   ([without internet](#without-internet))
 * [Playing](#playing)
+* [Texture packs](#texture-packs)
 * [Saves](#saves)
 * [Files and folders](#files-and-folders)
 * [Command-line options](#command-line-options)
@@ -153,12 +154,12 @@ free space while it builds.
    game's files** (the game's `.pkg`), then **Add a licence** (its
    `work.bin`); the same for the update's `.pkg` (it needs no licence) and
    the add-on. Then **Build**.
-4. The app downloads the PS Vita firmware from Sony, installs it and the
-   game, runs the game for a moment to find its code, and builds the native
-   code: about 8 minutes on a Snapdragon 8 Gen 2. Keep the device charging;
-   you may leave the app meanwhile (a notification says when it is done).
-5. **Play**. On a Snapdragon device the game offers Turnip, an open-source
-   GPU driver, the first time: Download.
+4. The app installs the game and firmware, runs a timed code scan, and shows
+   progress as it recompiles each module. You can leave the app during the
+   build. A notification reports completion. **Add firmware files** accepts
+   any PS Vita 3.74 PUPs you already have and verifies them before use.
+5. Tap **Play** when setup completes. Snapdragon devices can use the
+   optional Turnip driver. Setup offers it before the first code scan.
 
 After an app update the setup screen comes back and builds the native code
 again (your dump isn't needed; about 5 minutes). The game's files live in
@@ -184,7 +185,15 @@ menu. A finger anywhere else touches the game's own touchscreen, as on a
 Vita: tap a caution eye on the right to lock on. They hide while a gamepad
 is used, and come back when it is disconnected. Size, opacity and On/Off
 are on the settings menu's **Controls** page; switched off, only the menu
-button stays.
+button stays. **Controls → Edit touch layout** lets you move, resize and
+hide controls over the game. You can add button combinations and extra
+touch targets, and tune each on-screen stick.
+
+**Drivers and diagnostics.** In **Settings → Debug → Import driver ZIP**,
+pick a compatible Vulkan driver package, then select it under **GPU driver**
+and restart. If the selected driver crashes during startup, the next
+launch falls back to the system driver. Setup can view or share a diagnostic
+report. The in-game Debug page can share one too.
 
 ### From a PC instead
 
@@ -298,31 +307,37 @@ setup says "Already built" at once. Its setup also takes the update, the add-on 
 
 * **Settings:** F1, or Select (Back/View) held for a second on a gamepad,
   opens the settings menu over the paused game. Everything is also in
-  `shinobido2.ini`, which can be edited by hand (key bindings only there).
+  `shinobido2.ini`, which can be edited by hand.
+* **Controls:** the Controls page lets you rebind keys and gamepad buttons,
+  including triggers, with two inputs per Vita button. The Game page has
+  independent left and right stick sensitivity.
 * **Fullscreen:** F11 or Alt+Enter (Option+Return on a Mac). On a Mac
   keyboard the F keys need fn held, unless they are set as standard function
   keys.
 * **Touch:** the mouse (or trackpad) is the touchscreen: left button front,
   right button rear. F and the gamepad's right trigger touch the caution
   eye in a mission, which turns the camera to that enemy.
-* **Frame rate:** 30 fps by default, as on the Vita; `frame_rate = 60` under
-  `[display]` runs missions at 60 at the right speed. The title, menus, hub,
-  mission results and the scenes after a loading screen stay at 30; the HUD
-  and pause menu animate twice as fast at 60.
+* **Frame rate:** `[display] frame_rate` takes 30, 40, 45, 60, 90 or 120.
+  Restart to apply. For even pacing with V-Sync, use a display refresh rate
+  that matches the preset or is a multiple of it. The title, menus, hub,
+  mission results and scenes that need stock timing stay at 30. The mission
+  HUD and pause menu animate faster at higher rates.
 * **Textures:** `mipmaps` (on by default) smooths ground and wall textures
-  that shimmer in motion, on a Vita too.
+  that shimmer in motion. See [texture packs](#texture-packs) to replace them.
+* **Display:** the scaling filters include CAS sharpening. Vulkan V-Sync
+  can be toggled while playing. The FPS counter can also show frame time,
+  statistics and a graph.
 * **Sound:** `[audio] effects` turns the reverb and fade-outs the game asks
   for on or off.
-* **Language:** English, French or Spanish (**Language** on the Game
-  page, `[game] language`), the game's text and the system dialogs; it
-  takes effect at the next start.
+* **Language:** US 1.02 offers English, French and Spanish for game text
+  and system dialogs (**Language** on the Game page, `[game] language`).
+  Restart to apply. Asia 1.01 uses English and Circle to confirm.
 * **Intro logos:** **Skip intro logos** (`[game] skip_intro`) goes from
   the loading screen straight to the opening movie, which Start skips.
-* **Button prompts:** PlayStation's symbols, an Xbox pad's letters (the
-  gamepad button `[gamepad]` binds to each Vita button, and Xbox's Menu
-  and View for START and SELECT), or as the connected gamepad
-  (`[game] button_labels`), in the prompts, the HUD and the pause menu's
-  Basic Controls page.
+* **Button prompts:** PlayStation, Xbox, Nintendo, keyboard or Android
+  handheld labels in the prompts, HUD and Basic Controls page. Automatic
+  mode follows the last input device. Set them under **Game → Button prompts**
+  or with `[game] button_labels`.
 * **Mouse camera** (PC): Tab or a middle click captures the cursor, and
   the mouse turns the camera as far and as fast as it moves (in the field
   and the hook's aim); the same again or Esc lets it go. A game built
@@ -337,8 +352,21 @@ setup says "Already built" at once. Its setup also takes the update, the add-on 
   stats. Money and stats are kept when the game saves; export your saves
   first if you want to go back.
 * **Screenshots:** F12, into `shinobido2/screenshots`.
+* **Stutter reports:** F5 marks the current frame in `shinobido2/vita3k.log`.
+  The Debug page controls how slow a frame must be to log a hitch.
 
 `README.txt` in the game's folder describes every setting.
+
+## Texture packs
+
+1. To export textures for a pack, set **Debug → Export textures** to PNG or
+   DDS, restart, then visit the relevant part of the game. The files appear
+   in `shinobido2/textures/export/<title ID>/` with their texture hashes.
+2. Put PNG or DDS replacements under `shinobido2/textures/import/<title ID>/`
+   with the corresponding hash as the file name. Use the directory for
+   the region you play.
+3. Enable **Display → Custom textures** and restart. Press F9 on a desktop
+   to reload changed textures during play.
 
 ## Saves
 

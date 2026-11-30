@@ -49,9 +49,9 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: NDK r29, platform 35, build-tools 35, Ninja
+      - name: NDK r29, platform 35, build-tools 35, Ninja and binutils
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q ninja-build
+          sudo apt-get update -q && sudo apt-get install -y -q ninja-build binutils
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" "platforms;android-35" "build-tools;35.0.0" > /dev/null
           echo "NDK=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
@@ -76,6 +76,18 @@ jobs:
         run: |
           python -I third_party/recomp/tools/android-build-tools.py third_party/recomp/tools/android-build-tools.json \
             build/android/buildtools --ndk "$NDK" --project .
+
+      - uses: actions/cache@v6
+        with:
+          path: build/android/host-zig/downloads
+          key: utakata-android-host-zig-${{ hashFiles('third_party/recomp/tools/toolchain-linux.json') }}
+
+      - name: Test the Android AOT build
+        timeout-minutes: 25
+        run: |
+          python -I third_party/recomp/tools/toolchain.py fetch third_party/recomp/tools/toolchain-linux.json build/android/host-zig
+          python -m pip install --disable-pip-version-check capstone==5.0.7 PyYAML==6.0.3
+          python -I third_party/recomp/recomp/tests/smoke_module.py --android build/android/host-zig
 
       - name: Pack and sign the APK
         env:
@@ -138,7 +150,10 @@ jobs:
 
       - name: Build shinobido2.exe (games only, no Qt)
         shell: pwsh
-        run: python -I third_party/recomp/tools/build-vita3k.py --games-only --target shinobido2
+        run: |
+          python -I third_party/recomp/tools/build-vita3k.py --games-only --runtime-tests --target shinobido2 cooperative_pause_tests kernel_pause_tests audio_pause_tests frame_pacing_tests crash_resilience_tests
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ctest --test-dir build/vita3k-games -C RelWithDebInfo --output-on-failure -R '^(cooperative_pause|kernel_pause|audio_pause|frame_pacing|crash_resilience)$'
 
       - name: Lay out the setup
         shell: pwsh
@@ -153,6 +168,10 @@ jobs:
           $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
           [IO.File]::WriteAllText("$PWD/build/release/$name.zip.sha256", "$hash  $name.zip`n")  # LF, for sha256sum -c
           "ZIP=$zip" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - name: Test the bundled Windows AOT tools
+        shell: pwsh
+        run: build/release/utakata/setup/python/python.exe -I third_party/recomp/recomp/tests/smoke_module.py build/release/utakata/setup/toolchain
 
       - uses: actions/attest-build-provenance@v3
         with:
@@ -192,7 +211,9 @@ jobs:
           path: build/apk
 
       - name: Build shinobido2.x86_64
-        run: $PY -I third_party/recomp/tools/build-vita3k.py --target shinobido2
+        run: |
+          $PY -I third_party/recomp/tools/build-vita3k.py --runtime-tests --target shinobido2 cooperative_pause_tests kernel_pause_tests audio_pause_tests frame_pacing_tests crash_resilience_tests
+          ctest --test-dir build/vita3k-games -C RelWithDebInfo --output-on-failure -R '^(cooperative_pause|kernel_pause|audio_pause|frame_pacing|crash_resilience)$'
 
       - name: Lay out the setup
         run: |
@@ -205,6 +226,9 @@ jobs:
           tgz="build/release/$name.tar.gz"
           (cd build/release && sha256sum "$name.tar.gz" > "$name.tar.gz.sha256")
           echo "TGZ=$tgz" >> "$GITHUB_ENV"
+
+      - name: Test the bundled Linux AOT tools
+        run: build/release/utakata/setup/python/bin/python3 -I third_party/recomp/recomp/tests/smoke_module.py build/release/utakata/setup/toolchain
 
       - uses: actions/attest-build-provenance@v3
         with:
@@ -240,7 +264,9 @@ jobs:
           path: build/apk
 
       - name: Build shinobido2.arm64
-        run: python -I third_party/recomp/tools/build-vita3k.py --target shinobido2
+        run: |
+          python -I third_party/recomp/tools/build-vita3k.py --runtime-tests --target shinobido2 cooperative_pause_tests kernel_pause_tests audio_pause_tests frame_pacing_tests crash_resilience_tests
+          ctest --test-dir build/vita3k-games -C RelWithDebInfo --output-on-failure -R '^(cooperative_pause|kernel_pause|audio_pause|frame_pacing|crash_resilience)$'
 
       - name: Lay out the setup
         run: |
@@ -253,6 +279,9 @@ jobs:
           tgz="build/release/$name.tar.gz"
           (cd build/release && shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256")
           echo "TGZ=$tgz" >> "$GITHUB_ENV"
+
+      - name: Test the bundled macOS AOT tools
+        run: build/release/utakata/setup/python/bin/python3 -I third_party/recomp/recomp/tests/smoke_module.py build/release/utakata/setup/toolchain
 
       - uses: actions/attest-build-provenance@v3
         with:

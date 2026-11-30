@@ -507,6 +507,45 @@ Found on the way:
   first mission and exited cleanly.
 * The updated frontend also reached the US 1.02 menu on native code.
 
+## SS Delta 0.7.1 sync (2026-11-30)
+
+The runtime and kit include the shared changes used by SS Delta 0.7.1.
+Five Windows runs reached the first mission with 100% native instructions.
+At 1×, with V-Sync off, FPS measured between F5 markers in the field and hub:
+
+| Game | Mission preset | Field | Hub |
+|---|---:|---:|---:|
+| Asia 1.01 | 40 | 39.95 | 29.98 |
+| Asia 1.01 | 45 | 44.75 | 29.98 |
+| Asia 1.01 (fresh setup) | 60 | 59.99 | 29.99 |
+| US 1.02 | 90 | 89.99 | 29.94 |
+| Asia 1.01 | 120 | 119.36 | 29.98 |
+
+The 90 FPS run logged a return to 30 during the event scene after loading,
+then resumed 90 in the field. The 40 and 90 FPS runs also confirmed the
+guest's fixed timestep matched the selected rate. Both regions loaded the
+test save and passed a save round-trip in their own title directories.
+
+The US build reached the title menu with CAS and the FPS overlay enabled,
+exported seven PNG textures, and found the test replacement again after
+F9. It also booted with a truncated Vulkan pipeline cache and rewrote the
+cache on exit. Toggling V-Sync in the menu changed the Vulkan present mode
+from Immediate to FifoRelaxed during play.
+
+Fresh Windows setup accepted the prepared Asia ZIP and separate Mirror
+Spirit add-on, identified the Asia 1.01 executable and built all seven
+native modules from scratch. The new build opened the installed add-on
+and reached the first mission at 60 FPS. The Windows setup ZIP passed an archive
+integrity check, and its bundled Python and Zig built and loaded the AOT
+smoke module.
+
+Six shared runtime tests passed, including frame pacing and corrupted-cache
+recovery. The kit's Windows and ARM64 Android AOT smoke tests passed. The
+Android debug APK built and its bundled assets and signature verified. The
+host-side Android tests covered touch layout, driver ZIP validation and
+report redaction. The Thor check was deferred. These game runs cover the
+first mission.
+
 ## How to re-run
 
 ```

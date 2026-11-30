@@ -38,15 +38,14 @@ Left/Right or Cross change, L1/R1 or Q/E switch pages, Circle, Esc or F1
 close). Window size, fullscreen, vsync, filter and volume change at once;
 the rest are marked * and take effect the next time the game starts. On a
 Mac keyboard the F keys need fn held, unless they are set as standard
-function keys (System Settings, Keyboard). The menu writes shinobido2.ini,
-which can also be edited by hand (key bindings and paths are there only);
-read when the game starts:
+function keys (System Settings, Keyboard). Rebind inputs on the Controls
+page and set each stick's sensitivity on the Game page. The menu writes
+shinobido2.ini, which can also be edited by hand:
 - [display] scale (internal resolution, 2 = 1920x1088), window, fullscreen
-  (F11 or Option+Return while playing), vsync, filter, and frame_rate: 30
-  as on the Vita, or 60. At 60, missions run at 60; the title, menus, hub
-  and mission results stay at 30, and so do the scenes that follow a
-  loading screen, as their animation would run twice as fast. The pause
-  menu and the HUD in a mission animate twice as fast at 60.
+  (F11 or Option+Return while playing), vsync, filter (including CAS), FPS
+  overlay, and frame_rate (30, 40, 45, 60, 90 or 120 FPS in missions).
+  The title, hub, mission results and some cutscenes stay at 30 FPS. The
+  pause menu and HUD animate faster in missions at higher rates.
 - [display] mipmaps: smooths textures that shimmer in motion (the ground,
   walls), as the game ships some without mip levels; on by default (false:
   as on the Vita).

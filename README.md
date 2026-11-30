@@ -72,15 +72,15 @@ Compared with running the game in Vita3K:
   fading, and Vita3K never reported it. The fork tracks the fades, so no
   voice is lost; reverb and fade-outs are implemented too (Phase 5 in the
   [plan](docs/03-plan.md)).
-* **60 fps.** `frame_rate = 60` runs missions at 60 fps at the right
-  speed, by changing the game's frame pacing as data in memory, with no
-  code patch. Menus, the hub, mission results and the scenes that step
-  per frame stay at 30 so they keep their speed. Known: the HUD and pause
-  menu animate twice as fast at 60. The default, 30, is the Vita's rate.
+* **Mission frame-rate presets.** Choose 30, 40, 45, 60, 90 or 120 FPS.
+  Menus, the hub and scenes that need stock timing stay at 30. The HUD
+  and pause menu animate faster at higher mission rates. The default is 30.
 * **No texture shimmer.** Many ground textures ship without mipmaps and
   shimmer in motion, on a Vita too. The fork builds the mipmaps at load
   time, on by default ([D8](docs/decisions.md)).
-* **Higher resolution**: Vita3K's multiplier, tested at 2× (1920×1088).
+* **Higher resolution and texture packs.** Scale the game above the Vita's
+  resolution, choose a filter such as CAS, or replace textures with PNG or
+  DDS packs. [Texture pack instructions](docs/INSTALLING.md#texture-packs)
 * **An in-game settings menu** (F1, or Select held on a gamepad) over the
   paused game, and a commented `shinobido2.ini`.
 * **The caution eye on a key:** F or the right trigger touches the eye
@@ -92,9 +92,9 @@ Compared with running the game in Vita3K:
 * **Mouse camera** on a PC (Tab or a middle click captures the cursor),
   turning the camera as far as the mouse moves. The cursor hides by
   itself while you play with a gamepad or the keyboard.
-* **Xbox button prompts:** A, B, X, Y, LB, RB, Menu and View in the
-  game's prompts, its HUD and its controls page, or whichever the
-  connected gamepad has.
+* **Button prompts and controls.** PlayStation, Xbox, Nintendo, keyboard
+  and Android handheld labels. Rebind controls in the settings menu,
+  assign two inputs per Vita button and adjust each stick's sensitivity.
 * **Cheats** in the settings menu: infinite health and ninja tools,
   one-hit kills, maximum money and stats. All off by default.
 * **Skip the intro logos** as an option; **rePatch mods**, beside the
@@ -107,9 +107,9 @@ Compared with running the game in Vita3K:
   on a Snapdragon 8 Gen 2), or takes it from a PC that built it
   (`--android`). The handheld's own buttons as a gamepad; on a phone, the
   Vita's buttons and sticks on the touchscreen, with a crouch toggle and
-  the caution eyes by finger. A long press on the icon adds the add-on or
-  imports a Vita save. Turnip, the open-source Adreno driver, is offered on
-  Snapdragon devices.
+  the caution eyes by finger. Edit the touch layout in game. A long press
+  on the icon adds the add-on or imports a Vita save. Snapdragon devices
+  can use Turnip or an imported custom driver ZIP.
 
 ## Download and play
 

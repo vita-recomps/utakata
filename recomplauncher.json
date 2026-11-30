@@ -35,7 +35,7 @@
     },
     {
       "id": "mod",
-      "label": "Optional: a rePatch mod: the folder that holds its rePatch folder, or a .zip of it (extract a .7z first).",
+      "label": "Optional: a rePatch mod. Use the folder that contains rePatch or a ZIP archive of it.",
       "role": "dlc",
       "optional": true,
       "formats": [
@@ -54,7 +54,7 @@
     "done": [
       "{install}/shinobido2/build.json"
     ],
-    "version": "v0.2.1",
+    "version": "v0.3.0",
     "options": []
   },
   "config": [
@@ -72,6 +72,8 @@
     "saves": [{ "path": "{install}/fs/ux0/user/00/savedata" }],
     "logs": [{ "path": "{install}/shinobido2" }],
     "screenshots": [{ "path": "{install}/shinobido2/screenshots" }],
+    "texture_import": [{ "path": "{install}/shinobido2/textures/import" }],
+    "texture_export": [{ "path": "{install}/shinobido2/textures/export" }],
     "cache": [{ "path": "{install}/cache" }]
   },
   "settings": [
@@ -109,10 +111,14 @@
     },
     {
       "id": "frame_rate", "label": "Frame rate", "group": "Display",
-      "help": "60 in missions (the title, menus, hub and the scenes after a loading screen stay at 30; the pause menu and HUD animate twice as fast). 30 is the Vita's rate.",
+      "help": "The mission frame rate. Menus, the hub and scenes after a load stay at 30 FPS. Restart to apply.",
       "choices": [
         { "label": "30 FPS, as on the Vita", "set": { "display/frame_rate": "30" } },
-        { "label": "60 FPS in missions", "set": { "display/frame_rate": "60" } }
+        { "label": "40 FPS in missions", "set": { "display/frame_rate": "40" } },
+        { "label": "45 FPS in missions", "set": { "display/frame_rate": "45" } },
+        { "label": "60 FPS in missions", "set": { "display/frame_rate": "60" } },
+        { "label": "90 FPS in missions", "set": { "display/frame_rate": "90" } },
+        { "label": "120 FPS in missions", "set": { "display/frame_rate": "120" } }
       ],
       "defaults": { "display/frame_rate": "30" }
     },
@@ -127,15 +133,37 @@
     },
     {
       "id": "filter", "label": "Scaling filter", "group": "Display",
-      "help": "How the picture is fitted to the window. FSR sharpens it; FXAA smooths edges; Nearest keeps pixels sharp.",
+      "help": "How the picture is fitted to the window. FSR and CAS sharpen the image. FXAA smooths edges.",
       "choices": [
         { "label": "Bilinear", "set": { "display/filter": "Bilinear" } },
         { "label": "Bicubic", "set": { "display/filter": "Bicubic" } },
         { "label": "FSR", "set": { "display/filter": "FSR" } },
+        { "label": "CAS", "set": { "display/filter": "CAS" } },
         { "label": "FXAA", "set": { "display/filter": "FXAA" } },
         { "label": "Nearest", "set": { "display/filter": "Nearest" } }
       ],
       "defaults": { "display/filter": "Bilinear" }
+    },
+    {
+      "id": "fps_counter", "label": "FPS counter", "group": "Display",
+      "help": "Show performance in the top left corner of the game.",
+      "choices": [
+        { "label": "Off", "set": { "display/fps_counter": "off" } },
+        { "label": "FPS", "set": { "display/fps_counter": "fps" } },
+        { "label": "Frame time", "set": { "display/fps_counter": "frametime" } },
+        { "label": "Statistics", "set": { "display/fps_counter": "stats" } },
+        { "label": "Graph", "set": { "display/fps_counter": "graph" } }
+      ],
+      "defaults": { "display/fps_counter": "off" }
+    },
+    {
+      "id": "custom_textures", "label": "Custom textures", "group": "Display",
+      "help": "Use PNG or DDS replacements from shinobido2/textures/import/<title ID>.",
+      "choices": [
+        { "label": "On", "set": { "display/custom_textures": "true" } },
+        { "label": "Off", "set": { "display/custom_textures": "false" } }
+      ],
+      "defaults": { "display/custom_textures": "false" }
     },
     {
       "id": "mipmaps", "label": "Smooth textures", "group": "Display",
@@ -172,17 +200,19 @@
     },
     {
       "id": "button_labels", "label": "Button prompts", "group": "Game",
-      "help": "PlayStation's symbols, an Xbox pad's letters, or whichever the connected gamepad has.",
+      "help": "Choose a prompt style or automatically follow the last input device.",
       "choices": [
         { "label": "PlayStation", "set": { "game/button_labels": "playstation" } },
         { "label": "Xbox", "set": { "game/button_labels": "xbox" } },
-        { "label": "As the gamepad", "set": { "game/button_labels": "auto" } }
+        { "label": "Nintendo (Switch Pro)", "set": { "game/button_labels": "nintendo" } },
+        { "label": "Keyboard", "set": { "game/button_labels": "keyboard" } },
+        { "label": "Automatic", "set": { "game/button_labels": "auto" } }
       ],
       "defaults": { "game/button_labels": "playstation" }
     },
     {
       "id": "repatch", "label": "Mods", "group": "Game",
-      "help": "rePatch mods added in the setup. Off plays the game as installed.",
+      "help": "Enable rePatch mods added during setup.",
       "choices": [
         { "label": "On", "set": { "game/repatch": "true" } },
         { "label": "Off", "set": { "game/repatch": "false" } }
@@ -198,12 +228,24 @@
         { "label": "Warnings only", "set": { "debug/log_level": "warn" } }
       ],
       "defaults": { "debug/log_level": "info" }
+    },
+    {
+      "id": "export_textures", "label": "Export textures", "group": "Display", "advanced": true,
+      "help": "Export textures by hash under shinobido2/textures/export/<title ID>.",
+      "choices": [
+        { "label": "Off", "set": { "debug/export_textures": "off" } },
+        { "label": "PNG", "set": { "debug/export_textures": "png" } },
+        { "label": "DDS", "set": { "debug/export_textures": "dds" } }
+      ],
+      "defaults": { "debug/export_textures": "off" }
     }
   ],
   "actions": [
     { "id": "saves", "label": "Saves", "help": "Your saves: the game's ten slots.", "open": "saves" },
     { "id": "screenshots", "label": "Screenshots", "help": "F12 in the game saves one here.", "open": "screenshots" },
     { "id": "logs", "label": "Log", "help": "vita3k.log, for a bug report.", "open": "logs" },
+    { "id": "texture_import", "label": "Import textures", "help": "Open the replacement texture folders.", "open": "texture_import" },
+    { "id": "texture_export", "label": "Exported textures", "help": "Open the textures exported by the game.", "open": "texture_export" },
     { "id": "shaders", "label": "Shader cache", "help": "Shaders the game has built, so later missions don't stutter. Clear it only if graphics look wrong after an update.", "clear": "cache/shaders" }
   ],
   "looks": {

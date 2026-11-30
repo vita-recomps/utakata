@@ -1049,6 +1049,20 @@ Then v0.2.0, with Phase 10.
 See [the Windows baseline](02-baseline.md#asia-101-on-windows-2026-11-30)
 and [the dump format](01-research.md#asia-101-pcsh00001).
 
+## SS Delta 0.7.1 sync
+
+* [x] Bring the shared renderer, input, Android frontend and setup fixes into Utakata.
+* [x] Port the mission frame-rate presets with the title, hub and late loading scenes at 30 FPS.
+* [x] Verify the new mission presets across Windows US and Asia builds.
+* [ ] Run the Android setup and play a mission from the synced APK on the Thor.
+
+Utakata uses one 960×544 target for 3D and HUD rendering. A separate 3D
+resolution needs a game-specific change. SS Delta's packaged language mods
+merge LSPK archives, while Utakata reads FADEBABE archives. Utakata supports
+rePatch for game files and PNG/DDS packs for renderer textures.
+
+See [the sync baseline](02-baseline.md#ss-delta-071-sync-2026-11-30).
+
 ## Later (deferred)
 
 * Other regions (EU PCSB00049, JP PCSG00019): the same profile with another

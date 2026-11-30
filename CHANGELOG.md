@@ -4,10 +4,27 @@ The changes in each release of utakata. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/utakata/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
-## Unreleased
+## 0.3.0 (2026-11-30)
 
 * Added Asia 1.01 (PCSH00001). See [the installation guide](docs/INSTALLING.md#asia-101)
   for preparing a MaiDump game ZIP.
+* Synced with SS Delta 0.7.1's shared runtime and setup changes. Android now
+  has a touch layout editor, custom driver ZIP import with startup recovery,
+  diagnostic report sharing, and a code scan countdown and build progress
+  that survive reopening setup.
+  [Touch layout editor](https://github.com/vita-recomps/Vita3K/pull/3),
+  [driver import](https://github.com/vita-recomps/Vita3K/pull/4) and
+  [diagnostic reports](https://github.com/vita-recomps/Vita3K/pull/2) by ELLINDON.
+* Added in-game controls rebinding, second inputs, independent stick
+  sensitivity, new button prompt styles and an FPS overlay.
+* Added 40, 45, 90 and 120 FPS mission presets alongside 30 and 60.
+  The hub, menus and scenes that need stock timing stay at 30 FPS.
+* Added CAS sharpening and PNG/DDS texture replacement and export by Abdeygodin.
+  [Vita3K CAS change](https://github.com/vita-recomps/Vita3K/pull/8)
+  [Vita3K texture replacement](https://github.com/vita-recomps/Vita3K/pull/9)
+* Inherited Vulkan V-Sync switching, GPU shutdown draining, corrupt
+  Vulkan cache recovery, and a crash summary at the end of the log.
+  Setup now gives clearer errors for bad licences and incomplete dumps.
 
 ## 0.2.1 (2026-11-25)
 
