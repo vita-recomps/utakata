@@ -1,16 +1,20 @@
-utakata: Shinobido 2: Revenge of Zen (US, PCSE00015, 1.02) on Linux
+utakata: Shinobido 2: Revenge of Zen on Linux
 (x86-64; Steam Deck).
 
 Start shinobido2.x86_64 (from a file manager, or ./shinobido2.x86_64 in a
 terminal; on a Steam Deck in desktop mode the first time). The first time, it
-builds the game from your own dump: a window asks for it (a folder, .zip or
-.vpk of the game with its 1.02 update, or the PSN .pkg files with their
-licence; the Mirror Spirits add-on is optional), downloads the PS Vita
-firmware from Sony (about 180 MB; the compiler is in setup/toolchain),
+builds the game from your own dump (US 1.02, PCSE00015, or decrypted Asia
+1.01, PCSH00001, with the optional Mirror Spirits add-on). The window
+downloads the PS Vita firmware from Sony (about 180 MB, with the compiler
+in setup/toolchain),
 installs the game and compiles its code on this computer, which takes a few
 minutes (about 20 on a Steam Deck). Play then starts the game, and from then on
 shinobido2.x86_64 goes straight to it. It needs Vulkan, glibc 2.30 or newer
 and nothing else from the system.
+
+The desktop setup includes a preparation script for the Asia MaiDump ZIP.
+  python3 -I prepare-asia-dump.py PCSH00001.zip PCSH00001-prepared
+Select PCSH00001-prepared as the Game folder and leave Licence empty.
 
 Everything stays in this folder: the game (fs), its code compiled for this
 computer (ssd_aot_*.so), settings (shinobido2.ini), saves, logs and the shader
@@ -58,7 +62,8 @@ and paths are there only); read when the game starts:
 F12 saves a screenshot to shinobido2/screenshots.
 
 Saves (ten slots, 0-9) are in the Vita file system
-(ux0/user/00/savedata/PCSE00015) and can be copied in and out, with the
+(ux0/user/00/savedata/PCSE00015 for US or PCSH00001 for Asia) and can be
+copied in and out, with the
 game closed:
   ./shinobido2.x86_64 --import-save <folder or zip> [--slot N]
   ./shinobido2.x86_64 --export-save <folder> [--slot N]

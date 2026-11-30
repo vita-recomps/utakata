@@ -1041,6 +1041,14 @@ the release's APK to a mission on native code (☑ with a debug APK,
 `setup.py --android` route works too (☑).
 Then v0.2.0, with Phase 10.
 
+## Asia 1.01 (PCSH00001)
+
+* [x] Import the prepared game and optional Mirror Spirit add-on through setup.
+* [x] Reach the first mission on native code and round-trip a save on Windows.
+
+See [the Windows baseline](02-baseline.md#asia-101-on-windows-2026-11-30)
+and [the dump format](01-research.md#asia-101-pcsh00001).
+
 ## Later (deferred)
 
 * Other regions (EU PCSB00049, JP PCSG00019): the same profile with another

@@ -4,6 +4,11 @@ The changes in each release of utakata. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/utakata/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+* Added Asia 1.01 (PCSH00001). See [the installation guide](docs/INSTALLING.md#asia-101)
+  for preparing a MaiDump game ZIP.
+
 ## 0.2.1 (2026-11-25)
 
 ss-delta 0.5.2's fixes to the front end and the setup.

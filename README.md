@@ -29,8 +29,8 @@
 
 ## About
 
-utakata runs **Shinobido 2: Revenge of Zen** (PS Vita, US PCSE00015,
-update 1.02) natively. The game's code, and the firmware modules it loads,
+utakata runs **Shinobido 2: Revenge of Zen** (PS Vita) natively. It supports
+US 1.02 (PCSE00015) and Asia 1.01 (PCSH00001). The game's code, and the firmware modules it loads,
 are recompiled ahead of time to C++ and run natively inside a fork of
 Vita3K, which supplies the rest of the console. Utakata is the land the
 game is set in.
@@ -124,8 +124,8 @@ It unpacks to the game's folder, `utakata`, with one program to start:
 | macOS 13.3+, Apple Silicon | `utakata-<version>-macos.tar.gz` | `Shinobido 2 - Revenge of Zen.app` |
 | Android 9+, 64-bit ARM | `utakata-<version>-android.apk` | **Shinobido 2** (install the APK) |
 
-The first start builds the game from your own dump of it (the US game with
-update 1.02; the Mirror Spirits add-on is optional): its importer asks for
+The first start builds the game from your own dump with its region's update.
+The Mirror Spirits add-on is optional. The importer asks for
 the dump, downloads the PS Vita firmware from Sony (the compiler comes
 with the release), and compiles the game's code on your computer (or
 Android device), in a few minutes. From then on the program goes straight

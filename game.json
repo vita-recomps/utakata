@@ -1,10 +1,16 @@
 {
-  "_comment": "Read by third_party/recomp/tools (install-game.py, make-dist.py). 'modules': the modules the game loads, as dumped by --dump-elfs, and the generated/<name> each is recompiled into (Phase 3/4).",
+  "_comment": "Read by third_party/recomp/tools. US 1.02 and Asia 1.01 use the same eboot instruction overrides. 'modules' maps each loaded module to its generated directory.",
   "id": "shinobido2",
   "name": "Shinobido 2: Revenge of Zen",
   "title_id": "PCSE00015",
+  "other_title_ids": ["PCSH00001"],
+  "update_versions": {
+    "PCSE00015": "1.02",
+    "PCSH00001": "1.01"
+  },
   "eboot_sha256": {
-    "943a04c05234d1c8a0f1bdd694d3f715d01b643bc5361543366526909e8f4a7b": "1.02"
+    "943a04c05234d1c8a0f1bdd694d3f715d01b643bc5361543366526909e8f4a7b": "1.02 (US)",
+    "2eb579045c3bc1b374e20f3a351ff26df6ea8e8542f52f922cad6b2323cf2d2a": "1.01 (Asia)"
   },
   "eboot_sha256_other": {
     "27354474e5811ba2d539bebf34363bcaa1093c3ec872fa76bcf10ecaa20f31e7": "1.00"
@@ -28,5 +34,5 @@
   "dist_readme_linux": "docs/dist-readme-linux.txt",
   "dist_readme_macos": "docs/dist-readme-macos.txt",
   "dist_files": {},
-  "release_files": ["recomplauncher.json"]
+  "release_files": ["recomplauncher.json", "tools/prepare-asia-dump.py"]
 }

@@ -6,7 +6,7 @@
   "inputs": [
     {
       "id": "game",
-      "label": "Your own copy of Shinobido 2: Revenge of Zen, US (PCSE00015): its decrypted folder, .zip or .vpk, or the PSN .pkg with its work.bin or .rif beside it.",
+      "label": "Your own copy of Shinobido 2: Revenge of Zen. US 1.02 (PCSE00015) or decrypted Asia 1.01 (PCSH00001). See the installation guide for preparing Asia MaiDump ZIPs.",
       "role": "game",
       "formats": [
         { "type": "folder" },
@@ -15,7 +15,7 @@
     },
     {
       "id": "update",
-      "label": "The 1.02 update's .pkg (PCSE00015, 21 MB; Sony's update server still has it), unless your dump already holds 1.02.",
+      "label": "The 1.02 update for US (PCSE00015), if the game dump lacks it. The prepared Asia dump already includes update 1.01.",
       "role": "dlc",
       "optional": true,
       "formats": [
@@ -153,7 +153,7 @@
     },
     {
       "id": "language", "label": "Language", "group": "Game",
-      "help": "The game's text and its system dialogs.",
+      "help": "The game's text and its system dialogs. French and Spanish are available on US. Asia uses English.",
       "choices": [
         { "label": "English", "set": { "game/language": "english" } },
         { "label": "French", "set": { "game/language": "french" } },

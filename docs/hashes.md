@@ -47,6 +47,17 @@ Recompiler code hashes (they change with the set of functions recompiled):
 | libpvf (at `0x803D5000`) | `be2406d904d70b55` |
 | libscemp4 (at `0x805B4000`) | `a69c44a30c2f0674` |
 
+## Asia 1.01 (PCSH00001)
+
+| File | SHA-256 |
+|---|---|
+| Original `eboot.bin` restored from `mai_moe/eboot_origin.bin` | `2eb579045c3bc1b374e20f3a351ff26df6ea8e8542f52f922cad6b2323cf2d2a` |
+| `sce_module/libc.suprx` | `f4340206f29f5493d7502018d1f55c554272db9d49ddd7a7d90ce4b4b5f2e45d` |
+| `sce_module/libfios2.suprx` | `d7a65f8fd98e743c6f2c1c2e0dbd8aebc4be5f91cd2478dabd2fe97dc2b4b287` |
+
+The eboot is `Ninja2PSP2_Asia` (NID `0x2728A9D4`). Its recompiler code hash
+with the mouse-camera and Skip Intro overrides is `ae7a388265b8dd64`.
+
 Pins:
 
 * Research and the Phase 0 shim (`build/ssd-shim/`): ss-delta `107fd85`, its

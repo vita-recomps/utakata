@@ -490,6 +490,23 @@ Found on the way:
   doesn't need Turnip as far as the sweep reached. Not covered: smoke and
   blood effects of the tools and combat, the story scenes and movies.
 
+## Asia 1.01 on Windows (2026-11-30)
+
+* The prepared PCSH00001 game imported as a folder and as a ZIP. Both the
+  embedded Mirror Spirit add-on and the separate add-on ZIP installed.
+  The game opened `addcont0:/DLC001X000000000/RomImage/DLC/DLCVersion000.txt`.
+* Setup dumped and recompiled all seven modules. The native build reached
+  Asuka Village from a test save and entered the first mission. The counters
+  reported 100% native instructions for this run. The mouse turned the field
+  camera and the frame-rate hook switched between the menu, event and mission
+  modes.
+* Save import and export round-tripped a test save byte-for-byte through
+  `ux0/user/00/savedata/PCSH00001`. Circle confirmed both the game menus and
+  the Vita load dialogs.
+* Skip Intro opened `S000_00_opening.mp4` directly. The same run reached the
+  first mission and exited cleanly.
+* The updated frontend also reached the US 1.02 menu on native code.
+
 ## How to re-run
 
 ```

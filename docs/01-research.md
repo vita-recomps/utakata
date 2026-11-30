@@ -729,3 +729,34 @@ All of this is outside git ([D2](decisions.md)).
 | `generated/inventory/eboot/` | inventory CSVs |
 | `generated/{eboot,libc,libfios2,fw_*}/` | probe output of the recompiler (eboot: 1.02; `eboot-1.00/` kept) |
 | `build/probe-1.02/` | velf/imix output for both eboots |
+
+## Asia 1.01 (PCSH00001)
+
+The full MaiDump ZIP already has update 1.01. Every file in the separate
+patch ZIP is present in it, with matching CRCs except the two MaiDump
+files `eboot.bin` and `mai_moe/load_type.mai`. Both ZIPs preserve the
+same original executable. The bundled Mirror Spirit add-on matches its
+stand-alone ZIP. The preparer restores the original eboot, omits MaiDump
+helper modules and puts the game and add-on in the importer's Vita layout.
+
+The original eboot has the six mouse-camera instructions at the US
+addresses and its data ends at `0x819f6d14`, leaving the same mailbox
+at `0x819f6f00`. The application, HUD and opening scene have different
+addresses.
+
+| Guest object | US 1.02 | Asia 1.01 |
+|---|---|---|
+| Application pointer | `0x8146c2b0` | `0x8146c2a4` |
+| HUD pointer | `0x8146c308` | `0x8146c2fc` |
+| Opening scene vtable | `0x81441534` | `0x814411dc` |
+| Movie player pointer | `0x81512598` | `0x81512588` |
+
+Asia initializes the opening scene at state 2, Spike's logo. A native override
+at `0x81004076` selects the opening movie (state 8) when the frontend requests
+Skip Intro at `0x819f6f10`, before any logo video starts. The US build starts
+at state 0 and keeps its existing hook.
+
+The time step, fixed-step flag, script controller, scene flag, save record
+and player and character pointers match the US build. Asia's `libc` and
+`libfios2` have `R_ARM_NONE` entries in their relocation tables. The
+recompiler leaves those words in the code hash, matching the Vita3K loader.

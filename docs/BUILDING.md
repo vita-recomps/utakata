@@ -17,7 +17,7 @@ and makes a release.
 
 ## Requirements
 
-* Your own dump of the game, update 1.02 and, if you have it, the Mirror
+* Your own dump of the game, with US update 1.02 or Asia update 1.01 and, if you have it, the Mirror
   Spirits add-on, and the firmware update files `PSVUPDAT.PUP` and
   `PSP2UPDAT.PUP` (as for Vita3K; `third_party/recomp/tools/fetch-firmware.py`
   downloads them from Sony), as in [INSTALLING](INSTALLING.md#what-you-need).
@@ -51,7 +51,7 @@ On Linux and macOS the same command builds `shinobido2.x86_64` or
 
 ## Installing your game into a build
 
-The game needs update 1.02, the final one. Sony's update server still has
+The US game needs update 1.02, the final one. Sony's update server still has
 it; this fetches it (21 MB) into `downloads/`:
 
 ```
@@ -69,9 +69,10 @@ python -I third_party/recomp/tools/install-game.py --name utakata ^
     --install "<add-on>.pkg" --license "<add-on's work.bin>"
 ```
 
-(A decrypted dump: `--install "<folder, .zip or .vpk>"`.) The update needs
-no `--license`: it uses the game's. The script installs the firmware and
-the game into a Vita file system, checks that `eboot.bin` is 1.02, runs the
+(A decrypted dump: `--install "<folder, .zip or .vpk>"`. For Asia, see
+[preparing the 1.01 dump](INSTALLING.md#asia-101) and pass the prepared folder.)
+The US update uses the game's licence. The script installs the firmware and
+the game into a Vita file system, checks the `eboot.bin` hash, runs the
 game briefly to write its modules out, recompiles them and the firmware
 modules to C++ and compiles them (this takes a while), then lays out
 `dist/utakata/`: the front end, the recompiled `ssd_aot_*` modules, a

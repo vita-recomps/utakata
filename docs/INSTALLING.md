@@ -33,8 +33,8 @@ your computer from **your own dump** of it.
 | Disk space | about 1.5 GB for the game's folder, and up to 2 GB more while it builds |
 | Internet | the first start downloads the PS Vita firmware from Sony, unless you kept it ([offline](#without-internet)) |
 
-**Your own copy of the game, US version (PCSE00015), at update 1.02**, the
-final one. Any of these forms works:
+Use your own copy of **US 1.02 (PCSE00015)** or **Asia 1.01 (PCSH00001)**.
+For the US version, any of these forms works:
 
 * a decrypted dump (a folder, a `.zip` or a `.vpk`) with the 1.02 update,
   merged into the game or beside it as NoNpDrm dumps keep it (`app/` and
@@ -64,6 +64,28 @@ The add-on from the Vita needs its NoNpDrm licence too
 
 The **Mirror Spirits** add-on (its `.pkg` and `work.bin`) is optional. Its
 missions are listed after an ending.
+
+### Asia 1.01
+
+Utakata accepts the decrypted Asia 1.01 game with its original executable.
+If your full game ZIP contains `mai_moe/eboot_origin.bin`, run the preparation
+script included in the desktop download before running setup.
+
+```
+python -I prepare-asia-dump.py PCSH00001.zip PCSH00001-prepared
+```
+
+On Windows you can use `setup\python\python.exe` in place of `python`.
+The script is also available under `tools/` in the source tree.
+Select `PCSH00001-prepared` as **Game** and leave **Licence** empty. On Android,
+ZIP the prepared folder and select that ZIP. The full archive in this layout
+already includes update 1.01. The preparation script also takes the optional
+Mirror Spirit add-on if it is in the archive's `dlc/` folder. Setup can take
+the stand-alone add-on ZIP separately when the game archive lacks it.
+Asia uses English game text and Circle to confirm. The French and Spanish
+settings apply to US.
+
+### Download
 
 Download the archive for your system from the
 [latest release](https://github.com/vita-recomps/utakata/releases/latest).
@@ -124,7 +146,7 @@ free space while it builds.
    device and install it (allow installing from your browser or file
    manager when Android asks).
 2. Copy your dump to the device (for example into `Download`): the game's
-   `.pkg` with its licence file (`work.bin` or `.rif`), the 1.02 update's
+   `.pkg` with its licence file (`work.bin` or `.rif`), the US 1.02 update's
    `.pkg`, and the add-on's `.pkg` with its licence if you have it; or a
    decrypted dump as a `.zip` or `.vpk` (zip a dumped folder first).
 3. Start **Shinobido 2**. Its setup screen asks for the files: **Add the
@@ -149,7 +171,7 @@ it: close both).
 **Vita saves.** Android keeps file managers out of the app's folder, so
 saves come in through the app: long-press the **Shinobido 2** icon,
 **Import a Vita save**, and pick the decrypted save's folder (`PCSE00015`
-from VitaShell or Apollo, or a PC's `fs/ux0/user/00/savedata/PCSE00015`)
+for US or `PCSH00001` for Asia, from VitaShell, Apollo or another install)
 or a `.zip` of it. Each save goes to its own slot; the saves it replaces
 are kept in `shinobido2/save-backups/`. The same menu has **Add an
 add-on** for the Mirror Spirits add-on.
@@ -196,9 +218,9 @@ The importer's window asks for your dump:
 
 1. **Game**: the game's folder, `.zip`, `.vpk` or `.pkg` (File... or
    Folder...). The importer looks inside a folder or archive: when it
-   already holds the 1.02 update and the licence, it says so and doesn't ask
+   already holds the required update and the licence, it says so and doesn't ask
    for them.
-2. **Update**: the 1.02 update, if the game's dump doesn't hold it.
+2. **Update**: the matching update, if the game's dump doesn't hold it.
 3. **Licence** (for a `.pkg`, or a folder or `.zip` without a usable
    licence inside): its `work.bin` or `.rif`, found beside a `.pkg` when
    it's there, or a zRIF typed in.
@@ -220,8 +242,8 @@ Without the window (for scripts and launchers), each part of the dump after
 `--dump`, in order (the game, the update, the add-on):
 
 ```
-shinobido2.exe --dump "<game>" --dump "<1.02 update>"         (Windows)
-./shinobido2.x86_64 --dump "<game>" --dump "<1.02 update>"    (Linux)
+shinobido2.exe --dump "<game>" --dump "<update if separate>"         (Windows)
+./shinobido2.x86_64 --dump "<game>" --dump "<update if separate>"    (Linux)
 ```
 
 A `.pkg` takes its licence after it: `--dump "<game>.pkg" --license
@@ -320,8 +342,9 @@ setup says "Already built" at once. Its setup also takes the update, the add-on 
 
 ## Saves
 
-Saves are in the game's folder, in the Vita file system:
-`fs/ux0/user/00/savedata/PCSE00015`. The game has ten save slots, 0–9, one
+Saves are in the game's folder, in the Vita file system at
+`fs/ux0/user/00/savedata/PCSE00015` for US or
+`fs/ux0/user/00/savedata/PCSH00001` for Asia. The game has ten save slots, 0–9, one
 file each (`data0000.bin` to `data0009.bin`); they are the same files on
 every platform.
 

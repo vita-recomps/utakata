@@ -1,4 +1,4 @@
-utakata: Shinobido 2: Revenge of Zen (US, PCSE00015, 1.02) on macOS
+utakata: Shinobido 2: Revenge of Zen on macOS
 (13.3 or newer, Apple Silicon).
 
 "Shinobido 2 - Revenge of Zen.app" in this folder is the game: double-click
@@ -7,12 +7,16 @@ anything downloaded that isn't signed by a registered Apple developer: click
 Done, open System Settings > Privacy & Security, scroll down to "Shinobido 2 -
 Revenge of Zen was blocked" and click Open Anyway (once).
 
-The first time, it builds the game from your own dump: a window asks for it (a
-folder, .zip or .vpk of the game with its 1.02 update, or the PSN .pkg files
-with their licence; the Mirror Spirits add-on is optional), downloads the PS
+The first time, it builds the game from your own dump: a window asks for it
+(US 1.02, PCSE00015, or decrypted Asia 1.01, PCSH00001; the Mirror Spirits
+add-on is optional), downloads the PS
 Vita firmware from Sony (about 180 MB; the compiler is in setup/toolchain),
 installs the game and compiles its code on this Mac, which takes a few minutes. Play
 then starts the game, and from then on the app goes straight to it.
+
+The desktop setup includes a preparation script for the Asia MaiDump ZIP.
+  python3 -I prepare-asia-dump.py PCSH00001.zip PCSH00001-prepared
+Select PCSH00001-prepared as the Game folder and leave Licence empty.
 
 Everything stays in this folder: the game (fs), its code compiled for this Mac
 (ssd_aot_*.dylib), settings (shinobido2.ini), saves, logs and the shader
@@ -61,7 +65,8 @@ controller icon in the menu bar): background work waits, and Bluetooth
 controllers answer faster.
 
 Saves (ten slots, 0-9) are in the Vita file system
-(ux0/user/00/savedata/PCSE00015) and can be copied in and out, with the
+(ux0/user/00/savedata/PCSE00015 for US or PCSH00001 for Asia) and can be
+copied in and out, with the
 game closed, in Terminal, in this folder:
   "Shinobido 2 - Revenge of Zen.app/Contents/MacOS/shinobido2" --import-save <folder or zip> [--slot N]
   "Shinobido 2 - Revenge of Zen.app/Contents/MacOS/shinobido2" --export-save <folder> [--slot N]
