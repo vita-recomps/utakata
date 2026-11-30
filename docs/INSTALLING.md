@@ -329,9 +329,10 @@ setup says "Already built" at once. Its setup also takes the update, the add-on 
   statistics and a graph.
 * **Sound:** `[audio] effects` turns the reverb and fade-outs the game asks
   for on or off.
-* **Language:** US 1.02 offers English, French and Spanish for game text
-  and system dialogs (**Language** on the Game page, `[game] language`).
-  Restart to apply. Asia 1.01 uses English and Circle to confirm.
+* **Language.** In **Settings → Game → Language**, choose English, French
+  or Spanish for US 1.02, or English or Traditional Chinese for Asia 1.01.
+  Restart to apply the choice to the game text and Vita dialogs. In
+  `shinobido2.ini`, set `[game] language = chinese_t` for Traditional Chinese.
 * **Intro logos:** **Skip intro logos** (`[game] skip_intro`) goes from
   the loading screen straight to the opening movie, which Start skips.
 * **Button prompts:** PlayStation, Xbox, Nintendo, keyboard or Android

@@ -4,6 +4,11 @@ The changes in each release of utakata. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/utakata/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## 0.3.1 (2026-11-30)
+
+* Asia 1.01 (PCSH00001) now offers Traditional Chinese under **Settings →
+  Game → Language**. Restart the game after changing the language.
+
 ## 0.3.0 (2026-11-30)
 
 * Added Asia 1.01 (PCSH00001). See [the installation guide](docs/INSTALLING.md#asia-101)

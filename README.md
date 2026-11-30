@@ -88,8 +88,8 @@ Compared with running the game in Vita3K:
   that locks on to an enemy, wherever it is on screen; the mouse is the
   touchscreens.
 * **Vita saves** imported and exported (`--import-save`, `--export-save`).
-* **Language:** the game's English, French or Spanish text, chosen in the
-  settings menu.
+* **Language.** Choose English, French or Spanish on US 1.02, or English
+  or Traditional Chinese on Asia 1.01, in the settings menu.
 * **Mouse camera** on a PC (Tab or a middle click captures the cursor),
   turning the camera as far as the mouse moves. The cursor hides by
   itself while you play with a gamepad or the keyboard.

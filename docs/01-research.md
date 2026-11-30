@@ -756,6 +756,16 @@ at `0x81004076` selects the opening movie (state 8) when the frontend requests
 Skip Intro at `0x819f6f10`, before any logo video starts. The US build starts
 at state 0 and keeps its existing hook.
 
+The Asia executable reads the Vita language at `0x8114ce04`. System
+language IDs 1 (US English), 18 (UK English) and 9 (Korean) select guest
+language 1. Traditional Chinese (system language ID 10) reaches the
+branch at `0x8114ce1a`, which stores guest language 6. The supplied
+`volume.dat` and `patch.dat` both contain Traditional Chinese menu and
+gameplay text in UTF-16LE, including `主選單` and `選擇`. Utakata v0.3.0
+forced US English for Asia. The language menu now maps `chinese_t` to
+Vita system language 10 for PCSH00001. Circle confirmation is configured
+separately.
+
 The time step, fixed-step flag, script controller, scene flag, save record
 and player and character pointers match the US build. Asia's `libc` and
 `libfios2` have `R_ARM_NONE` entries in their relocation tables. The

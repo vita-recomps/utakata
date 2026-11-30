@@ -546,6 +546,18 @@ host-side Android tests covered touch layout, driver ZIP validation and
 report redaction. The Thor check was deferred. These game runs cover the
 first mission.
 
+## Traditional Chinese on Windows (2026-11-30)
+
+* On Asia 1.01, **Settings → Game → Language** saved Traditional Chinese
+  as `chinese_t`. Restarting picked up the setting and selected guest
+  language 6. The title menu, Vita load dialog and Asuka Village appeared
+  in Traditional Chinese.
+* Circle confirmed the save dialogs and mission selection. The native
+  build reached the first mission with 100% native instructions and zero
+  native-to-JIT calls. The language menu saved English again.
+* The US 1.02 menu offered English, French and Spanish, and a Traditional
+  Chinese launch override fell back to English.
+
 ## How to re-run
 
 ```

@@ -54,7 +54,7 @@
     "done": [
       "{install}/shinobido2/build.json"
     ],
-    "version": "v0.3.0",
+    "version": "v0.3.1",
     "options": []
   },
   "config": [
@@ -181,11 +181,12 @@
     },
     {
       "id": "language", "label": "Language", "group": "Game",
-      "help": "The game's text and its system dialogs. French and Spanish are available on US. Asia uses English.",
+      "help": "Language for game text and Vita dialogs. US supports English, French and Spanish. Asia supports English and Traditional Chinese. Restart to apply.",
       "choices": [
         { "label": "English", "set": { "game/language": "english" } },
-        { "label": "French", "set": { "game/language": "french" } },
-        { "label": "Spanish", "set": { "game/language": "spanish" } }
+        { "label": "French (US)", "set": { "game/language": "french" } },
+        { "label": "Spanish (US)", "set": { "game/language": "spanish" } },
+        { "label": "Traditional Chinese (Asia)", "set": { "game/language": "chinese_t" } }
       ],
       "defaults": { "game/language": "english" }
     },
