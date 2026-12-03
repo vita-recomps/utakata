@@ -58,6 +58,9 @@ it; this fetches it (21 MB) into `downloads/`:
 python -I third_party/recomp/tools/fetch-update.py PCSE00015 downloads
 ```
 
+For EU, use `PCSB00049` in that command and use the EU base package and
+1.02 patch in the install command below.
+
 Then install the firmware, the game, the update and (optionally) the add-on
 into a self-contained folder, `dist/utakata/`:
 
@@ -71,7 +74,7 @@ python -I third_party/recomp/tools/install-game.py --name utakata ^
 
 (A decrypted dump: `--install "<folder, .zip or .vpk>"`. For Asia, see
 [preparing the 1.01 dump](INSTALLING.md#asia-101) and pass the prepared folder.)
-The US update uses the game's licence. The script installs the firmware and
+The US and EU updates use their respective game's licence. The script installs the firmware and
 the game into a Vita file system, checks the `eboot.bin` hash, runs the
 game briefly to write its modules out, recompiles them and the firmware
 modules to C++ and compiles them (this takes a while), then lays out

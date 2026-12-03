@@ -34,16 +34,18 @@ your computer from **your own dump** of it.
 | Disk space | about 1.5 GB for the game's folder, and up to 2 GB more while it builds |
 | Internet | the first start downloads the PS Vita firmware from Sony, unless you kept it ([offline](#without-internet)) |
 
-Use your own copy of **US 1.02 (PCSE00015)** or **Asia 1.01 (PCSH00001)**.
-For the US version, any of these forms works:
+Use your own copy of **US 1.02 (PCSE00015)**, **EU 1.02 (PCSB00049)** or
+**Asia 1.01 (PCSH00001)**. For the US and EU editions, setup accepts either of these forms.
 
 * a decrypted dump (a folder, a `.zip` or a `.vpk`) with the 1.02 update,
   merged into the game or beside it as NoNpDrm dumps keep it (`app/` and
   `patch/`);
 * the PSN `.pkg` of the game with its licence (`work.bin` or a `.rif`, or a
-  zRIF), plus the 1.02 update's `.pkg`. Sony's update server still has it
-  (21 MB): `fetch-update.py` in [BUILDING](BUILDING.md#installing-your-game-into-a-build)
-  fetches it.
+  zRIF), plus the 1.02 update's `.pkg` for the same title ID. If the two
+  packages and licence are inside a ZIP, extract it first. Select the base
+  `.pkg` as **Game**, `work.bin` as **Licence**, and the `A0102` `.pkg` as
+  **Update**. The update uses the game's licence. To fetch a missing patch,
+  see [the build guide](BUILDING.md#installing-your-game-into-a-build).
 
 **From your own Vita** (a modded one, with the game installed on its
 memory card or SD2Vita): the folders on the Vita carry your PSN account's
@@ -52,10 +54,11 @@ are (the setup says so). Make a NoNpDrm dump:
 
 1. Install the NoNpDrm plugin and start the game once. It writes a
    licence that works anywhere:
-   `ux0:nonpdrm/license/app/PCSE00015/6488b73b912a753a492e2714e9b38bc7.rif`.
-2. Copy `ux0:app/PCSE00015`, `ux0:patch/PCSE00015` (the 1.02 update) and
-   `ux0:nonpdrm/license` into one folder on the PC, as `app/PCSE00015`,
-   `patch/PCSE00015` and `license/`. Copy them as they are, not with
+   `ux0:nonpdrm/license/app/<title-id>/6488b73b912a753a492e2714e9b38bc7.rif`.
+2. With your edition's title ID (`PCSE00015` or `PCSB00049`), copy
+   `ux0:app/<title-id>`, `ux0:patch/<title-id>` (the 1.02 update) and
+   `ux0:nonpdrm/license` into one folder on the PC as `app/<title-id>`,
+   `patch/<title-id>` and `license/`. Copy them as they are, not with
    VitaShell's "Open decrypted".
 3. Give that folder as the **Game** (on Android, a `.zip` of it). Instead
    of copying `license/`, the `.rif` can also be given as its **Licence**.
@@ -147,7 +150,7 @@ free space while it builds.
    device and install it (allow installing from your browser or file
    manager when Android asks).
 2. Copy your dump to the device (for example into `Download`): the game's
-   `.pkg` with its licence file (`work.bin` or `.rif`), the US 1.02 update's
+   `.pkg` with its licence file (`work.bin` or `.rif`), the matching 1.02 update's
    `.pkg`, and the add-on's `.pkg` with its licence if you have it; or a
    decrypted dump as a `.zip` or `.vpk` (zip a dumped folder first).
 3. Start **Shinobido 2**. Its setup screen asks for the files: **Add the
@@ -171,8 +174,8 @@ it: close both).
 
 **Vita saves.** Android keeps file managers out of the app's folder, so
 saves come in through the app: long-press the **Shinobido 2** icon,
-**Import a Vita save**, and pick the decrypted save's folder (`PCSE00015`
-for US or `PCSH00001` for Asia, from VitaShell, Apollo or another install)
+**Import a Vita save**, and pick the decrypted save's folder from VitaShell,
+Apollo or another install (`PCSE00015` for US, `PCSB00049` for EU or `PCSH00001` for Asia)
 or a `.zip` of it. Each save goes to its own slot; the saves it replaces
 are kept in `shinobido2/save-backups/`. The same menu has **Add an
 add-on** for the Mirror Spirits add-on.
@@ -330,7 +333,8 @@ setup says "Already built" at once. Its setup also takes the update, the add-on 
 * **Sound:** `[audio] effects` turns the reverb and fade-outs the game asks
   for on or off.
 * **Language.** In **Settings → Game → Language**, choose English, French
-  or Spanish for US 1.02, or English or Traditional Chinese for Asia 1.01.
+  or Spanish for US and EU 1.02. EU also offers German and Italian.
+  Asia 1.01 offers English and Traditional Chinese.
   Restart to apply the choice to the game text and Vita dialogs. In
   `shinobido2.ini`, set `[game] language = chinese_t` for Traditional Chinese.
 * **Intro logos:** **Skip intro logos** (`[game] skip_intro`) goes from
@@ -350,8 +354,9 @@ setup says "Already built" at once. Its setup also takes the update, the add-on 
   hide_cursor`).
 * **Cheats:** the settings menu's Cheats page (`[cheats]`, all off):
   infinite health and ninja tools, one-hit kills, maximum money and
-  stats. Money and stats are kept when the game saves; export your saves
-  first if you want to go back.
+  stats. Infinite Ninja Tools keeps a temporary spare in single-item
+  stacks so they stay usable. Money and stats are kept when the game
+  saves. Export your saves first if you want to go back.
 * **Screenshots:** F12, into `shinobido2/screenshots`.
 * **Stutter reports:** F5 marks the current frame in `shinobido2/vita3k.log`.
   The Debug page controls how slow a frame must be to log a hitch.
@@ -372,8 +377,8 @@ setup says "Already built" at once. Its setup also takes the update, the add-on 
 ## Saves
 
 Saves are in the game's folder, in the Vita file system at
-`fs/ux0/user/00/savedata/PCSE00015` for US or
-`fs/ux0/user/00/savedata/PCSH00001` for Asia. The game has ten save slots, 0–9, one
+`fs/ux0/user/00/savedata/<title-id>`, with `PCSE00015` for US, `PCSB00049`
+for EU or `PCSH00001` for Asia. The game has ten save slots, 0–9, one
 file each (`data0000.bin` to `data0009.bin`); they are the same files on
 every platform.
 

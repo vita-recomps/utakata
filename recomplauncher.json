@@ -6,7 +6,7 @@
   "inputs": [
     {
       "id": "game",
-      "label": "Your own copy of Shinobido 2: Revenge of Zen. US 1.02 (PCSE00015) or decrypted Asia 1.01 (PCSH00001). See the installation guide for preparing Asia MaiDump ZIPs.",
+      "label": "Your own copy of Shinobido 2: Revenge of Zen. Use US 1.02 (PCSE00015), EU 1.02 (PCSB00049), or decrypted Asia 1.01 (PCSH00001). See the installation guide for preparing Asia MaiDump ZIPs.",
       "role": "game",
       "formats": [
         { "type": "folder" },
@@ -15,7 +15,7 @@
     },
     {
       "id": "update",
-      "label": "The 1.02 update for US (PCSE00015), if the game dump lacks it. The prepared Asia dump already includes update 1.01.",
+      "label": "The 1.02 update for your US (PCSE00015) or EU (PCSB00049) game, if the dump lacks it. The prepared Asia dump already includes update 1.01.",
       "role": "dlc",
       "optional": true,
       "formats": [
@@ -54,7 +54,7 @@
     "done": [
       "{install}/shinobido2/build.json"
     ],
-    "version": "v0.3.1",
+    "version": "v0.4.0",
     "options": []
   },
   "config": [
@@ -181,11 +181,13 @@
     },
     {
       "id": "language", "label": "Language", "group": "Game",
-      "help": "Language for game text and Vita dialogs. US supports English, French and Spanish. Asia supports English and Traditional Chinese. Restart to apply.",
+      "help": "Language for game text and Vita dialogs. The available languages depend on your edition. Restart to apply.",
       "choices": [
         { "label": "English", "set": { "game/language": "english" } },
-        { "label": "French (US)", "set": { "game/language": "french" } },
-        { "label": "Spanish (US)", "set": { "game/language": "spanish" } },
+        { "label": "French (US/EU)", "set": { "game/language": "french" } },
+        { "label": "Spanish (US/EU)", "set": { "game/language": "spanish" } },
+        { "label": "German (EU)", "set": { "game/language": "german" } },
+        { "label": "Italian (EU)", "set": { "game/language": "italian" } },
         { "label": "Traditional Chinese (Asia)", "set": { "game/language": "chinese_t" } }
       ],
       "defaults": { "game/language": "english" }

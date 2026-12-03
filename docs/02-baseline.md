@@ -546,6 +546,22 @@ host-side Android tests covered touch layout, driver ZIP validation and
 report redaction. The Thor check was deferred. These game runs cover the
 first mission.
 
+## v0.3.0 pre-publishing checks (2026-11-30)
+
+These checks used the downloads built from tag `v0.3.0` (`189858f`). All
+four downloads passed SHA-256 and tag attestation verification. The Windows,
+Linux and macOS setup archives each include the same signed Android APK.
+
+| Check | Result |
+|---|---|
+| Windows US 1.02, clean setup | Installed the base package, update and optional Mirror Spirit add-on with local firmware. Built all seven native modules. The first mission ran at 60 FPS in NativeCPU with zero native-to-JIT calls. |
+| Windows Asia 1.01, clean setup | Installed the prepared Asia game ZIP and separate add-on, built all seven modules, and reached the first mission at 45 FPS with zero native-to-JIT calls. Skip Intro opened the story movie directly, and the save round-tripped with Circle confirmation. |
+| Thor in-place upgrade from v0.2.1 | The release-signed APK rebuilt all seven US modules on the Thor in 5.5 minutes. The build resumed at the same step after leaving and reopening setup. The existing save stayed byte-identical. The first mission and gamepad camera worked at 30.0 FPS with 100% native execution on Turnip. A button could be moved in the touch editor and the preview change discarded. |
+| Windows-built Android deployment to Thor | The bundled toolchain built all seven ARM64 modules on Windows. The release's `--android --push-only` step copied them and the installed US game. All seven module hashes matched the Windows outputs and the app copied them into internal storage. The existing save stayed byte-identical and the first mission ran at 60.1 FPS with 100% native execution. The normal launcher opened the deployed game without rebuilding. |
+
+The game runs cover the first mission. Linux and macOS were checked at the
+archive level.
+
 ## Traditional Chinese on Windows (2026-11-30)
 
 * On Asia 1.01, **Settings → Game → Language** saved Traditional Chinese
@@ -557,6 +573,65 @@ first mission.
   native-to-JIT calls. The language menu saved English again.
 * The US 1.02 menu offered English, French and Spanish, and a Traditional
   Chinese launch override fell back to English.
+
+## v0.3.1 pre-publishing checks (2026-11-30)
+
+These checks used the exact draft downloads from `v0.3.1` (`d656ed7`).
+All four passed SHA-256 and tag attestation verification. The desktop
+archives passed integrity checks and contained identical copies of the
+signed Android APK. Android's version code is 301 and its certificate
+matches `v0.3.0`. Linux and macOS were checked at the archive level.
+
+| Check | Result |
+|---|---|
+| Windows US 1.02 | Setup accepted the base, update and add-on packages with local firmware and built seven modules. The game round-tripped the test save, opened the add-on and reached the first mission at 60.0 FPS with zero JIT calls. The menu offered English, French and Spanish. The launch override for Traditional Chinese fell back to English. |
+| Windows Asia 1.01 | Setup accepted the prepared ZIP and separate add-on, built seven modules and opened the add-on. Traditional Chinese persisted after restart and selected guest language 6. The title menu, load dialog and hub were localized. Circle entered the first mission with zero JIT calls. The settings menu saved English again. |
+| Thor US upgrade from v0.3.0 | The release-signed APK rebuilt all seven US modules in 5.6 minutes using the installed game. The original settings and save files were byte-identical after the test. The restored US installation launched normally with its native code. |
+| Thor clean Asia 1.01 | The app accepted the prepared ZIP and the two local firmware files. It built seven modules in 6.8 minutes after the code scan. Traditional Chinese selected in Settings → Game → Language persisted after a normal restart. The title menu, Vita load dialog, village, mission briefing and pause menu displayed localized text. Circle loaded the save and started the mission. The right stick turned the camera at 30.1 FPS with 100% native instructions and zero native-to-JIT calls. |
+
+The Windows setup attempts inside the Codex sandbox hit a Zig cache rename
+error. Both completed outside it using the shipped toolchain. On Thor,
+the imported US test save still supplied its English mission name and save
+description. The game was closed and the isolated Asia copy and staged
+files were removed from the Thor after the checks.
+
+## EU 1.02 on Windows (2026-12-03)
+
+* Clean setup detected the base package as EU 1.00 and asked for 1.02 before
+  downloading firmware. With the EU 1.02 patch and local firmware added,
+  setup installed both packages with the base game's `work.bin` and built
+  all seven native modules with the bundled Zig toolchain. The EU eboot
+  recompiled 16,974 functions with zero unsupported instructions.
+* The Windows frontend imported and exported the same test save under
+  `ux0/user/00/savedata/PCSB00049`, skipped the boot logos, and loaded
+  Asuka Village and the first mission. The player moved and mouse input
+  turned the field camera by 9.5 degrees. Samples had a median of 30 FPS
+  in the hub and 60 FPS in the mission, with zero JIT instructions or
+  native-to-JIT calls in the run.
+* German and Italian both loaded localized title menus on separate runs.
+  The application reported game language 5 for German and 2 for Italian.
+* The updated frontend also reached the US 1.02 and Asia 1.01 title menus
+  in NativeCPU mode.
+
+Local evidence is under `build/eu-102-test/`.
+
+## EU 1.02 on the AYN Thor (2026-12-03)
+
+An isolated debug APK ran the Android setup's install, version check, code
+scan and build steps against the EU base package, its licence, the 1.02
+patch and local firmware. The Thor built all seven ARM64 modules on-device
+in 5 min 20 s after the scan. The game reached the first mission in NativeCPU
+mode with zero JIT instructions and zero native-to-JIT calls.
+
+| Cheat | In-mission result |
+|---|---|
+| Max money | The record held 9,999,999. |
+| Max stats | Zen and Kaede both reached level 99, SP 255, stamina 200, and offence, defence and zankoku 100. |
+| Infinite health | A controlled drop from 200 to 10 recovered to 200. |
+| One-hit kills | All seven other characters held at 1 HP. One shuriken reduced a guard from 1 to 0 HP. Raising an enemy's HP in the test was reversed by the cheat, and the player's HP stayed at 200. |
+| Infinite ninja tools | A board from a one-board fixture could be placed while the cheat kept its stack available. Controlled partial and zero-count decrements were restored in both inventory tables. Turning the cheat off in Settings returned each board count to one. |
+
+Local logs and captures are under `build/eu-102-test/thor/`.
 
 ## How to re-run
 

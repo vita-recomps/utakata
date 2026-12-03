@@ -1,11 +1,10 @@
 utakata: Shinobido 2: Revenge of Zen on Windows.
 
 Start shinobido2.exe. The first time, it builds the game from your own dump: a
-window asks for it (US 1.02, PCSE00015, or decrypted Asia 1.01, PCSH00001;
-the Mirror Spirits add-on is optional),
-downloads the PS Vita firmware from Sony (about 180 MB; the compiler is in
-setup\toolchain), installs the game and compiles its code on this PC, which
-takes a few minutes. Play then starts the game, and from then on
+window asks for it (US 1.02, PCSE00015, EU 1.02, PCSB00049, or decrypted
+Asia 1.01, PCSH00001). Setup downloads the PS Vita firmware from Sony
+(about 180 MB), installs the game and compiles its code with setup\toolchain.
+The Mirror Spirits add-on is optional. Play then starts the game, and from then on
 shinobido2.exe goes straight to it. Windows may warn the first time ("More info", "Run anyway"): shinobido2.exe isn't
 signed.
 

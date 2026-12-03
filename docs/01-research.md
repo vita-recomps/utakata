@@ -667,6 +667,11 @@ sine of the pitch, looking down positive; row 3 the position).
   written down to 10 came back to the maximum within a tick; the other
   characters held at 1; a placed board kept its count. One-hit kills in a
   real fight, and bosses, are for the owner's playtest.
+* EU 1.02 removes a stack when its last tool is used. It compacts the bag
+  immediately and clears the matching equipped slot. Refilling a count of
+  zero repairs a slot only while the original item still occupies it.
+  Infinite Ninja Tools gives single-item stacks a temporary spare before
+  use so the in-mission refill can keep the original slot.
 
 ### Button prompts
 
@@ -770,3 +775,18 @@ The time step, fixed-step flag, script controller, scene flag, save record
 and player and character pointers match the US build. Asia's `libc` and
 `libfios2` have `R_ARM_NONE` entries in their relocation tables. The
 recompiler leaves those words in the code hash, matching the Vita3K loader.
+
+## EU 1.02 (PCSB00049)
+
+The PSN base package installs as 1.00. The same licence decrypts the 1.02
+patch. The merged install identifies itself as `PCSB00049`, `APP_VER 01.02`.
+
+The executable identifies as `Ninja2PSP2_EU` (NID `0xbd069ac2`). Its six
+mouse-camera instructions and shared intro override match the existing
+addresses. The data segment ends at `0x819f6d14`, so the hook mailbox at
+`0x819f6f00` is available. The frame-rate, HUD, save and player addresses
+match US 1.02. The opening scene starts at state 0, as on US. Its vtable
+is at `0x8144154c`, and the movie player pointer stays at `0x81512598`.
+
+The executable reads the Vita language at `0x8114ce96`. English uses game
+language 1, French 3 and Spanish 4. German selects 5 and Italian selects 2.

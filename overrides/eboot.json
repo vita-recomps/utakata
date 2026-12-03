@@ -1,5 +1,5 @@
 {
-  "_comment": "Changes to the US 1.02 and Asia 1.01 eboots, applied by the recompiler (game.json recomp_overrides). The JIT runs the original code. See docs/01-research.md.",
+  "_comment": "Changes to the US 1.02, EU 1.02 and Asia 1.01 eboots, applied by the recompiler (game.json recomp_overrides). The JIT runs the original code. See docs/01-research.md.",
   "features": ["mouse_camera", "asia_skip_intro"],
   "prelude": [
     "#include <cmath>",
@@ -62,7 +62,7 @@
         "    wr32(ctx->r[4] + 8u, skip ? 8u : ctx->r[0]);",
         "}"
       ],
-      "why": "Asia starts the opening scene at the first logo movie (2). When the frontend requests Skip Intro, choose the opening movie (8) before a logo starts. US starts at state 0."
+      "why": "Asia starts the opening scene at the first logo movie (2). When the frontend requests Skip Intro, choose the opening movie (8) before a logo starts. US and EU start at state 0."
     },
     {
       "address": "810076e6",

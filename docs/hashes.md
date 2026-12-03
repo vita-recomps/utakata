@@ -58,6 +58,15 @@ Recompiler code hashes (they change with the set of functions recompiled):
 The eboot is `Ninja2PSP2_Asia` (NID `0x2728A9D4`). Its recompiler code hash
 with the mouse-camera and Skip Intro overrides is `ae7a388265b8dd64`.
 
+## EU 1.02 (PCSB00049)
+
+| File | SHA-256 |
+|---|---|
+| `eboot.bin` 1.00 (installed SELF) | `0affa70b32fc95ffb4cb3bb5be29a56aff23c583350ef7dd914fd9adec1894ec` |
+| `eboot.bin` 1.02 (installed SELF) | `56f3ae0d3af9b817e2e74fc2ccb495a70f1d6ffe90b05930769f953ed6b53772` |
+
+The eboot's recompiler code hash with the shared overrides is `7952ef8ab7eccd59`.
+
 Pins:
 
 * Research and the Phase 0 shim (`build/ssd-shim/`): ss-delta `107fd85`, its

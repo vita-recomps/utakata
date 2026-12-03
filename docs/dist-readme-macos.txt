@@ -8,10 +8,9 @@ Done, open System Settings > Privacy & Security, scroll down to "Shinobido 2 -
 Revenge of Zen was blocked" and click Open Anyway (once).
 
 The first time, it builds the game from your own dump: a window asks for it
-(US 1.02, PCSE00015, or decrypted Asia 1.01, PCSH00001; the Mirror Spirits
-add-on is optional), downloads the PS
-Vita firmware from Sony (about 180 MB; the compiler is in setup/toolchain),
-installs the game and compiles its code on this Mac, which takes a few minutes. Play
+(US 1.02, PCSE00015, EU 1.02, PCSB00049, or decrypted Asia 1.01, PCSH00001).
+Setup downloads the PS Vita firmware from Sony (about 180 MB), installs the
+game and compiles its code with setup/toolchain. The Mirror Spirits add-on is optional. Play
 then starts the game, and from then on the app goes straight to it.
 
 The desktop setup includes a preparation script for the Asia MaiDump ZIP.
@@ -63,10 +62,9 @@ In fullscreen, started from its app, the game runs in macOS's Game Mode (the
 controller icon in the menu bar): background work waits, and Bluetooth
 controllers answer faster.
 
-Saves (ten slots, 0-9) are in the Vita file system
-(ux0/user/00/savedata/PCSE00015 for US or PCSH00001 for Asia) and can be
-copied in and out, with the
-game closed, in Terminal, in this folder:
+Saves (ten slots, 0-9) are under ux0/user/00/savedata/ in PCSE00015 for US,
+PCSB00049 for EU or PCSH00001 for Asia. Close the game and open Terminal
+in this folder to copy them:
   "Shinobido 2 - Revenge of Zen.app/Contents/MacOS/shinobido2" --import-save <folder or zip> [--slot N]
   "Shinobido 2 - Revenge of Zen.app/Contents/MacOS/shinobido2" --export-save <folder> [--slot N]
 A save decrypted on a Vita (VitaShell, Apollo) has data0000.bin to

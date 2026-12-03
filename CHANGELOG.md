@@ -6,8 +6,19 @@ full notes are on the [releases page](https://github.com/vita-recomps/utakata/re
 
 ## Unreleased
 
+## 0.4.0 (2026-12-03)
+
+### Added
+
+* EU 1.02 (PCSB00049) support, including the original German and Italian
+  language options alongside English, French and Spanish.
+* Contributor guidelines, a security policy, and templates for issues and
+  pull requests.
+
 ### Fixed
 
+* Infinite Ninja Tools now keeps single-item stacks usable after spending
+  their last tool.
 * **Setup now catches missing game updates up front**
   ([#4](https://github.com/vita-recomps/utakata/issues/4)): importing a base
   1.00 dump without the required update now reports the missing version

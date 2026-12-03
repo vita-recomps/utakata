@@ -3,9 +3,9 @@ utakata: Shinobido 2: Revenge of Zen on Linux
 
 Start shinobido2.x86_64 (from a file manager, or ./shinobido2.x86_64 in a
 terminal; on a Steam Deck in desktop mode the first time). The first time, it
-builds the game from your own dump (US 1.02, PCSE00015, or decrypted Asia
-1.01, PCSH00001, with the optional Mirror Spirits add-on). The window
-downloads the PS Vita firmware from Sony (about 180 MB, with the compiler
+builds the game from your own dump (US 1.02, PCSE00015, EU 1.02, PCSB00049,
+or decrypted Asia 1.01, PCSH00001, with the optional Mirror Spirits add-on).
+The window downloads the PS Vita firmware from Sony (about 180 MB, with the compiler
 in setup/toolchain),
 installs the game and compiles its code on this computer, which takes a few
 minutes (about 20 on a Steam Deck). Play then starts the game, and from then on
@@ -61,10 +61,8 @@ by hand:
   button front, right button rear.
 F12 saves a screenshot to shinobido2/screenshots.
 
-Saves (ten slots, 0-9) are in the Vita file system
-(ux0/user/00/savedata/PCSE00015 for US or PCSH00001 for Asia) and can be
-copied in and out, with the
-game closed:
+Saves (ten slots, 0-9) are under ux0/user/00/savedata/ in PCSE00015 for US,
+PCSB00049 for EU or PCSH00001 for Asia. Copy them with the game closed:
   ./shinobido2.x86_64 --import-save <folder or zip> [--slot N]
   ./shinobido2.x86_64 --export-save <folder> [--slot N]
 A save decrypted on a Vita (VitaShell, Apollo) has data0000.bin to

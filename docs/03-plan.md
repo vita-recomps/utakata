@@ -1049,26 +1049,34 @@ Then v0.2.0, with Phase 10.
 See [the Windows baseline](02-baseline.md#asia-101-on-windows-2026-11-30)
 and [the dump format](01-research.md#asia-101-pcsh00001).
 
+## EU 1.02 (PCSB00049)
+
+* [x] Import the EU base package, licence and 1.02 patch through setup.
+* [x] Recompile all seven modules and reach playable mission gameplay on Windows.
+* [x] Build all seven ARM64 modules on the AYN Thor, reach the first mission and verify all five cheats.
+
+See [the Windows baseline](02-baseline.md#eu-102-on-windows-2026-12-03),
+[the Thor baseline](02-baseline.md#eu-102-on-the-ayn-thor-2026-12-03)
+and [the guest layout](01-research.md#eu-102-pcsb00049).
+
 ## SS Delta 0.7.1 sync
 
 * [x] Bring the shared renderer, input, Android frontend and setup fixes into Utakata.
 * [x] Port the mission frame-rate presets with the title, hub and late loading scenes at 30 FPS.
 * [x] Verify the new mission presets across Windows US and Asia builds.
-* [ ] Run the Android setup and play a mission from the synced APK on the Thor.
+* [x] Run the Android setup and play a mission from the synced APK on the Thor.
 
 Utakata uses one 960×544 target for 3D and HUD rendering. A separate 3D
 resolution needs a game-specific change. SS Delta's packaged language mods
 merge LSPK archives, while Utakata reads FADEBABE archives. Utakata supports
 rePatch for game files and PNG/DDS packs for renderer textures.
 
-See [the sync baseline](02-baseline.md#ss-delta-071-sync-2026-11-30).
+See [the sync baseline](02-baseline.md#ss-delta-071-sync-2026-11-30) and
+[the v0.3.0 release checks](02-baseline.md#v030-pre-publishing-checks-2026-11-30).
 
 ## Later (deferred)
 
-* Other regions (EU PCSB00049, JP PCSG00019): the same profile with another
-  title ID; regenerate per eboot. ss-delta supports both its regions
-  (its D19). Needs the owner's EU or JP dump. The EU game may have more
-  text languages for 10b (**hypothesis**).
+* JP (PCSG00019): needs a JP dump to check its executable and guest layout.
 * An undub (a rePatch mod with the JP release's voice packs at the US
   paths): needs a JP dump and a check that the packs hold the same lines
   in the same order. No such mod is known.

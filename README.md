@@ -31,10 +31,10 @@
 ## About
 
 utakata runs **Shinobido 2: Revenge of Zen** (PS Vita) natively. It supports
-US 1.02 (PCSE00015) and Asia 1.01 (PCSH00001). The game's code, and the firmware modules it loads,
-are recompiled ahead of time to C++ and run natively inside a fork of
-Vita3K, which supplies the rest of the console. Utakata is the land the
-game is set in.
+US 1.02 (PCSE00015), EU 1.02 (PCSB00049) and Asia 1.01 (PCSH00001).
+The game's code and the firmware modules it loads are recompiled ahead
+of time to C++ and run natively inside a fork of Vita3K, which supplies
+the rest of the console. Utakata is the land the game is set in.
 
 > This repository and its releases contain *no* game data, *no* firmware and
 > *no* code derived from the game, apart from the README's
@@ -88,8 +88,8 @@ Compared with running the game in Vita3K:
   that locks on to an enemy, wherever it is on screen; the mouse is the
   touchscreens.
 * **Vita saves** imported and exported (`--import-save`, `--export-save`).
-* **Language.** Choose English, French or Spanish on US 1.02, or English
-  or Traditional Chinese on Asia 1.01, in the settings menu.
+* **Language.** Choose English, French or Spanish on US and EU 1.02. EU
+  also offers German and Italian. Asia 1.01 offers English and Traditional Chinese.
 * **Mouse camera** on a PC (Tab or a middle click captures the cursor),
   turning the camera as far as the mouse moves. The cursor hides by
   itself while you play with a gamepad or the keyboard.
