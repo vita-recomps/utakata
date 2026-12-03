@@ -4,6 +4,21 @@ The changes in each release of utakata. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/utakata/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+### Fixed
+
+* **Setup now catches missing game updates up front**
+  ([#4](https://github.com/vita-recomps/utakata/issues/4)): importing a base
+  1.00 dump without the required update now reports the missing version
+  before downloading firmware, cleans up an unsupported `eboot.bin` if the
+  version check fails, and no longer leaves a half-installed folder that
+  skips the importer and launches 1.00 on the JIT.
+* **Importer log wrapping and status message**: the desktop setup window now
+  wraps long log lines instead of clipping them horizontally, points to the
+  log messages below on failure, and clarifies that the update is required
+  unless already inside the dump.
+
 ## 0.3.1 (2026-11-30)
 
 * Asia 1.01 (PCSH00001) now offers Traditional Chinese under **Settings →
