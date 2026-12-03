@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a crash, setup failure, gameplay bug or other problem.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Search existing issues](https://github.com/vita-recomps/utakata/issues?q=is%3Aissue) before opening a new one. Use the [security policy](https://github.com/vita-recomps/utakata/security/policy) for vulnerabilities.
+  - type: input
+    id: version
+    attributes:
+      label: utakata version
+      description: Give the release version or commit. If this started after an update, include the last version that worked.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: System and game edition
+      description: Include your OS version, device or hardware model, game region and update version if known (US 1.02 or Asia 1.01), and any relevant texture packs or changed settings. For rendering or performance issues, include the GPU and driver.
+      placeholder: |
+        OS and device:
+        Game region and update:
+        Relevant settings, texture packs or driver:
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Tell us where it happens, what you did and how often the problem occurs. If it happens in a mission, include the mission and FPS preset.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and screenshots
+      description: |
+        On desktop, attach the affected run's `shinobido2/vita3k.log` or copy the setup window messages for a build failure. On Android, you can share a diagnostic report from setup or the in-game Debug page. See [Reporting a problem](https://github.com/vita-recomps/utakata/blob/main/docs/INSTALLING.md#reporting-a-problem) for more details.
+        Remove private paths and credentials. Leave out game dumps, firmware, licences, saves and `fs/` files.
