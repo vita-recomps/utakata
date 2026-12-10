@@ -6,6 +6,17 @@ full notes are on the [releases page](https://github.com/vita-recomps/utakata/re
 
 ## Unreleased
 
+### Fixed
+
+* **Android setup no longer trips over a picked file that is gone**
+  ([#6](https://github.com/vita-recomps/utakata/issues/6)): the files picked
+  for setup are kept between attempts, so a file deleted or moved since it
+  was picked failed the whole install; it is now left out, said in the log,
+  and a file picked twice installs once.
+* **The version check now says what an unknown `eboot.bin` is**: a repack or
+  a dump left encrypted carries an executable this port can't run, and the
+  old message told the player to install an update their dump already had.
+
 ## 0.4.0 (2026-12-03)
 
 ### Added
