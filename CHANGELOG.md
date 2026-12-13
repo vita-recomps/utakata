@@ -4,10 +4,14 @@ The changes in each release of utakata. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/utakata/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
-## Unreleased
+## 0.5.0 (2026-12-13)
 
 ### Added
 
+* Desktop releases now check the installed game at launch and rebuild
+  outdated modules automatically. Android reuses compatible builds.
+* Android setup offers a GPU driver picker. The on-screen right stick
+  offers swipe camera controls in the touch layout editor.
 * Adaptive Android launcher icon with a monochrome layer for themed icons.
 * **Game → Menu language** switches the settings menu immediately. The menu
   and installer each offer 11 languages. Game text still depends on the
@@ -17,6 +21,7 @@ full notes are on the [releases page](https://github.com/vita-recomps/utakata/re
 
 ### Fixed
 
+* Saving over an imported read-only save no longer crashes the game.
 * Synced the shared runtime with SS Delta v0.8.0, including Android motion
   input after display rotation and handling of missing video player handles.
 
