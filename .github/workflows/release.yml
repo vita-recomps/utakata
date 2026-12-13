@@ -183,6 +183,7 @@ jobs:
           name="utakata-$version-android.apk"
           mkdir -p build/release
           cp third_party/vita3k/vita3k/game-frontend/android/build/outputs/apk/release/game-frontend-release.apk "build/release/$name"
+          unzip -p "build/release/$name" assets/setup_strings.json | cmp - third_party/recomp/tools/setup_strings.json
           (cd build/release && sha256sum "$name" > "$name.sha256")
           echo "APK=build/release/$name" >> "$GITHUB_ENV"
 
@@ -254,9 +255,9 @@ jobs:
       - name: Build shinobido2.exe (games only, no Qt)
         shell: pwsh
         run: |
-          python -I third_party/recomp/tools/build-vita3k.py --games-only --target shinobido2 cooperative_pause_tests kernel_pause_tests audio_pause_tests frame_pacing_tests crash_resilience_tests
+          python -I third_party/recomp/tools/build-vita3k.py --games-only --target shinobido2 cooperative_pause_tests kernel_pause_tests audio_pause_tests frame_pacing_tests crash_resilience_tests menu_i18n_tests
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          ctest --test-dir build/vita3k-games -C RelWithDebInfo -R '^(cooperative_pause|kernel_pause|audio_pause|frame_pacing|crash_resilience)$' --output-on-failure
+          ctest --test-dir build/vita3k-games -C RelWithDebInfo -R '^(cooperative_pause|kernel_pause|audio_pause|frame_pacing|crash_resilience|menu_i18n)$' --output-on-failure
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           sccache --show-stats
 
@@ -289,6 +290,14 @@ jobs:
           python -I third_party/recomp/tools/make-setup.py build third_party/recomp/tools/setup-windows.json `
             --project . --bin build/vita3k-games/bin/RelWithDebInfo --out build/release/utakata @apk --zip --archive "build/release/$name"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I third_party/recomp/tools/tests/test_setup_i18n.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $kit = "build/release/utakata/setup/kit/tools"
+          foreach ($file in "setup_strings.json", "setup_i18n.py") {
+            if ((Get-FileHash "$kit/$file" -ErrorAction Stop).Hash -ne (Get-FileHash "third_party/recomp/tools/$file").Hash) {
+              throw "Installer translation file mismatch: $file"
+            }
+          }
           $zip = "build/release/$name.zip"
           $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
           [IO.File]::WriteAllText("$PWD/build/release/$name.zip.sha256", "$hash  $name.zip`n")  # LF, for sha256sum -c
@@ -370,8 +379,8 @@ jobs:
 
       - name: Build shinobido2.x86_64
         run: |
-          $PY -I third_party/recomp/tools/build-vita3k.py --target shinobido2 cooperative_pause_tests kernel_pause_tests audio_pause_tests frame_pacing_tests crash_resilience_tests
-          ctest --test-dir build/vita3k-games -C RelWithDebInfo -R '^(cooperative_pause|kernel_pause|audio_pause|frame_pacing|crash_resilience)$' --output-on-failure
+          $PY -I third_party/recomp/tools/build-vita3k.py --target shinobido2 cooperative_pause_tests kernel_pause_tests audio_pause_tests frame_pacing_tests crash_resilience_tests menu_i18n_tests
+          ctest --test-dir build/vita3k-games -C RelWithDebInfo -R '^(cooperative_pause|kernel_pause|audio_pause|frame_pacing|crash_resilience|menu_i18n)$' --output-on-failure
           sccache --show-stats
 
       - name: Wait for the APK
@@ -403,6 +412,9 @@ jobs:
           $PY -I third_party/recomp/tools/make-setup.py build third_party/recomp/tools/setup-linux.json \
             --project . --bin build/vita3k-games/bin/RelWithDebInfo --out build/release/utakata \
             "$@" --zip --archive "build/release/$name"
+          for file in setup_strings.json setup_i18n.py; do
+            cmp "build/release/utakata/setup/kit/tools/$file" "third_party/recomp/tools/$file"
+          done
           tgz="build/release/$name.tar.gz"
           (cd build/release && sha256sum "$name.tar.gz" > "$name.tar.gz.sha256")
           echo "TGZ=$tgz" >> "$GITHUB_ENV"
@@ -480,8 +492,8 @@ jobs:
 
       - name: Build shinobido2.arm64
         run: |
-          python -I third_party/recomp/tools/build-vita3k.py --target shinobido2 cooperative_pause_tests kernel_pause_tests audio_pause_tests frame_pacing_tests crash_resilience_tests
-          ctest --test-dir build/vita3k-games -C RelWithDebInfo -R '^(cooperative_pause|kernel_pause|audio_pause|frame_pacing|crash_resilience)$' --output-on-failure
+          python -I third_party/recomp/tools/build-vita3k.py --target shinobido2 cooperative_pause_tests kernel_pause_tests audio_pause_tests frame_pacing_tests crash_resilience_tests menu_i18n_tests
+          ctest --test-dir build/vita3k-games -C RelWithDebInfo -R '^(cooperative_pause|kernel_pause|audio_pause|frame_pacing|crash_resilience|menu_i18n)$' --output-on-failure
           sccache --show-stats
 
       - name: Wait for the APK
@@ -513,6 +525,9 @@ jobs:
           python -I third_party/recomp/tools/make-setup.py build third_party/recomp/tools/setup-macos.json \
             --project . --bin build/vita3k-games/bin/RelWithDebInfo --out build/release/utakata \
             "$@" --zip --archive "build/release/$name"
+          for file in setup_strings.json setup_i18n.py; do
+            cmp "build/release/utakata/setup/kit/tools/$file" "third_party/recomp/tools/$file"
+          done
           tgz="build/release/$name.tar.gz"
           (cd build/release && shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256")
           echo "TGZ=$tgz" >> "$GITHUB_ENV"
@@ -565,7 +580,7 @@ jobs:
           if [ -f "$notes" ]; then
             set -- --notes-file "$notes"
           else
-            set -- --notes "Setup builds Shinobido 2: Revenge of Zen from your own dump. Use US 1.02 (PCSE00015) or decrypted Asia 1.01 (PCSH00001). The Mirror Spirit add-on is optional. See the [installation guide](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/INSTALLING.md) for Windows, Linux, macOS and Android. SHA-256 checksums are attached. Verify build attestations with gh attestation verify."
+            set -- --notes "Setup builds Shinobido 2: Revenge of Zen from your own dump. Use US 1.02 (PCSE00015), EU 1.02 (PCSB00049) or decrypted Asia 1.01 (PCSH00001). The Mirror Spirit add-on is optional. See the [installation guide](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/INSTALLING.md) for Windows, Linux, macOS and Android. SHA-256 checksums are attached. Verify build attestations with gh attestation verify."
           fi
           gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
             --title "utakata $GITHUB_REF_NAME" "$@"

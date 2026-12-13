@@ -1074,6 +1074,15 @@ rePatch for game files and PNG/DDS packs for renderer textures.
 See [the sync baseline](02-baseline.md#ss-delta-071-sync-2026-11-30) and
 [the v0.3.0 release checks](02-baseline.md#v030-pre-publishing-checks-2026-11-30).
 
+## SS Delta 0.8.0 sync
+
+* ☑ Sync the shared runtime and check the kit revision. SS Delta's
+  expanded quest camera uses its own game code and HUD shaders. Utakata
+  keeps its existing display modes.
+* ☑ Add the Android adaptive icon and independent menu language, check
+  installer catalogs and exercise the Windows menu and Android setup.
+  See [the test results](02-baseline.md#ss-delta-080-sync).
+
 ## Later (deferred)
 
 * JP (PCSG00019): needs a JP dump to check its executable and guest layout.

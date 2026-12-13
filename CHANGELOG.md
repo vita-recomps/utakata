@@ -6,7 +6,19 @@ full notes are on the [releases page](https://github.com/vita-recomps/utakata/re
 
 ## Unreleased
 
+### Added
+
+* Adaptive Android launcher icon with a monochrome layer for themed icons.
+* **Game → Menu language** switches the settings menu immediately. The menu
+  and installer each offer 11 languages. Game text still depends on the
+  installed edition.
+* Android diagnostic reports include device state and more detail about
+  setup failures. They filter peer addresses from retained logs.
+
 ### Fixed
+
+* Synced the shared runtime with SS Delta v0.8.0, including Android motion
+  input after display rotation and handling of missing video player handles.
 
 * **Android setup no longer trips over a picked file that is gone**
   ([#6](https://github.com/vita-recomps/utakata/issues/6)): the files picked

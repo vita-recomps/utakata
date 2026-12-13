@@ -1,5 +1,25 @@
 # 02 — Baseline: how the game behaves today
 
+## SS Delta 0.8.0 sync
+
+On 2026-12-13, the shared Vita3K base was `1ff6c4b8`, with the Android
+icon and settings changes through `fdf8fa3ac`. The kit already matched
+SS Delta at `df8a8a13`.
+
+* Windows Vulkan, isolated Asia 1.01 install with seven existing native
+  modules. The settings overlay showed Russian display and cheat labels.
+  Switching to Japanese on the Game page updated the menu immediately.
+  The INI saved `menu_language = japanese` and kept `language = english`.
+  The run ended with zero native-to-JIT calls. All ten runtime tests passed,
+  including the catalog audit of 23 game-specific strings per translation.
+* The desktop kit packaging check loaded all 11 installer languages.
+  The ARM64 debug APK contained the same catalog and the native build
+  tools. On an AYN Thor, setup showed the adaptive icon, switched from
+  English to Traditional Chinese and retained the choice across a cold
+  restart. The isolated test app was then removed.
+* This pass did not test Android gameplay, Linux or macOS builds, or
+  SS Delta's game-specific expanded camera.
+
 ## First run: ss-delta's fork through a shim (2026-10-12)
 
 **Setup.** No fork branch exists for this game yet. `ss-delta.exe` boots

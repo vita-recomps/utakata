@@ -5,6 +5,13 @@ the Steam Deck), macOS on Apple Silicon and Android. The downloads contain no ga
 files and no code derived from the game: the first start builds the game on
 your computer from **your own dump** of it.
 
+The desktop and Android installers follow your system language by default.
+Use the language selector in setup to override it. Setup and the in-game
+settings menu each support English, French, Spanish, German, Italian,
+Brazilian Portuguese, Traditional and Simplified Chinese, Korean, Russian
+and Japanese. Their language choices are independent of each other and
+of the languages included in your game.
+
 ## Contents
 
 * [What you need](#what-you-need)
@@ -164,8 +171,9 @@ free space while it builds.
 5. Tap **Play** when setup completes. Snapdragon devices can use the
    optional Turnip driver. Setup offers it before the first code scan.
 
-After an app update the setup screen comes back and builds the native code
-again (your dump isn't needed; about 5 minutes). The game's files live in
+After an app update, the app reuses compatible native code. Setup opens
+again if the code needs rebuilding, including on the first upgrade from
+some older versions. It uses the installed files. The game's files live in
 `Android/data/io.github.vitarecomps.shinobido2/files/` on the device
 (`shinobido2.ini` there holds the settings, `setup.log` the setup's log);
 uninstalling the app deletes them, saves included. Holding Select opens
@@ -190,13 +198,16 @@ is used, and come back when it is disconnected. Size, opacity and On/Off
 are on the settings menu's **Controls** page; switched off, only the menu
 button stays. **Controls → Edit touch layout** lets you move, resize and
 hide controls over the game. You can add button combinations and extra
-touch targets, and tune each on-screen stick.
+touch targets, and tune each on-screen stick. The right stick also offers
+a swipe mode for turning the camera by dragging a finger.
 
 **Drivers and diagnostics.** In **Settings → Debug → Import driver ZIP**,
 pick a compatible Vulkan driver package, then select it under **GPU driver**
 and restart. If the selected driver crashes during startup, the next
 launch falls back to the system driver. Setup can view or share a diagnostic
-report. The in-game Debug page can share one too.
+report. The in-game Debug page can share one too. The report includes
+recent logs, setup failures and device information such as available
+memory, storage and battery state. Review the preview before sharing.
 
 ### From a PC instead
 
@@ -332,7 +343,10 @@ setup says "Already built" at once. Its setup also takes the update, the add-on 
   statistics and a graph.
 * **Sound:** `[audio] effects` turns the reverb and fade-outs the game asks
   for on or off.
-* **Language.** In **Settings → Game → Language**, choose English, French
+* **Menu language.** Change **Settings → Game → Menu language** at any
+  time. **Auto** follows the selected game language. To restore it from
+  `shinobido2.ini`, set `menu_language = auto` under `[game]`.
+* **Game language.** In **Settings → Game → Language**, choose English, French
   or Spanish for US and EU 1.02. EU also offers German and Italian.
   Asia 1.01 offers English and Traditional Chinese.
   Restart to apply the choice to the game text and Vita dialogs. In
@@ -435,15 +449,22 @@ game: don't share it.
 | `--fullscreen`, `--windowed` | the same as `--set display.fullscreen=true` / `false` |
 | `--import-save <folder\|zip>`, `--export-save <folder>`, `--slot <0-9>` | saves, then quit (`--quiet`: no message box) |
 | `--write-ini <file>` | write the default settings file there, then quit |
+| `--update` | check the installed game and rebuild outdated modules, then play |
+| `--rebuild` | with `--update` or `--dump`, force a rebuild |
 
 On macOS the program inside the app takes them:
 `"Shinobido 2 - Revenge of Zen.app/Contents/MacOS/shinobido2" --help`.
 
 ## Updating
 
-To move to a newer release, unpack it over your game's folder (replace the
-files), then start the game with `--install` and build again from the same
-dump: saves and settings are kept.
+On desktop, unpack the new release over your game's folder, replace the
+files and start the game normally. The launcher checks the installed
+modules and rebuilds any that need updating from the installed game.
+Upgrading from an older build without a build record can require a full
+rebuild. Saves and settings are kept.
+
+On Android, install the new APK over the existing app. Uninstalling first
+deletes the app's files, including your saves.
 
 ## Uninstalling
 
