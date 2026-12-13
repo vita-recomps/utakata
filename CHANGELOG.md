@@ -24,6 +24,11 @@ full notes are on the [releases page](https://github.com/vita-recomps/utakata/re
 * Saving over an imported read-only save no longer crashes the game.
 * Synced the shared runtime with SS Delta v0.8.0, including Android motion
   input after display rotation and handling of missing video player handles.
+* **Android Vulkan graphics no longer freeze on 60/90 Hz displays while the
+  game keeps running** ([#5](https://github.com/vita-recomps/utakata/issues/5)):
+  backported upstream Vita3K's Vulkan swapchain semaphore and queue-locking
+  fixes, switched Android VSync to `FIFO` (so toggling VSync switches between
+  `FIFO` and `Mailbox`), and included upstream memory-leak fixes.
 
 * **Android setup no longer trips over a picked file that is gone**
   ([#6](https://github.com/vita-recomps/utakata/issues/6)): the files picked
