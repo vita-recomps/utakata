@@ -4,6 +4,18 @@ The changes in each release of utakata. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/utakata/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+### Fixed
+
+* **Setup now refuses an update unpacked over the game**
+  ([#10](https://github.com/vita-recomps/utakata/issues/10)): a dump merged
+  with its update carries the update's `param.sfo` beside the game's files;
+  that mix matches no PFS index and can't be decrypted, and the failed
+  install deleted the patch that was already there. The installer now
+  recognizes the mix, says that NoNpDrm dumps keep the game in `app/` and
+  the update in `patch/`, and leaves existing content alone.
+
 ## 0.5.0 (2026-12-13)
 
 ### Added
