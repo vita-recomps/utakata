@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/vita-recomps/utakata?style=flat-square&label=release)](https://github.com/vita-recomps/utakata/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/vita-recomps/utakata/total?style=flat-square)](https://github.com/vita-recomps/utakata/releases)
 [![Stars](https://img.shields.io/github/stars/vita-recomps/utakata?style=flat-square)](https://github.com/vita-recomps/utakata/stargazers)
-[![Licence](https://img.shields.io/badge/licence-MIT%20%C2%B7%20Vita3K%20fork%20GPL--2.0-blue?style=flat-square)](#licence)
+[![Licence](https://img.shields.io/badge/licence-MITNC--1.0%20%C2%B7%20Vita3K%20fork%20GPL--2.0-blue?style=flat-square)](#licence)
 [![Last commit](https://img.shields.io/github/last-commit/vita-recomps/utakata/main?style=flat-square)](https://github.com/vita-recomps/utakata/commits/main)
 [![Issues](https://img.shields.io/github/issues/vita-recomps/utakata?style=flat-square)](https://github.com/vita-recomps/utakata/issues)
 
@@ -159,7 +159,7 @@ Delta), whose docs hold most of the know-how.
 
 ## Licence
 
-MIT ([LICENSE](LICENSE)). The Vita3K fork it builds on
+[MITNC-1.0](https://github.com/the-shop/mitnc) ([LICENSE](LICENSE)). The Vita3K fork it builds on
 (`third_party/vita3k`) is GPL-2.0-or-later.
 
 ## Screenshots
