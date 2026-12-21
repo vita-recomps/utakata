@@ -8,6 +8,7 @@ full notes are on the [releases page](https://github.com/vita-recomps/utakata/re
 
 ### Added
 
+* **Settings → Trophies** shows local trophy progress for the active game edition.
 * Press **F4** or hold **L3 + R3** for one second to open an exit prompt.
   Confirm with Cross or Enter, or resume with Circle or Esc. Both shortcuts
   can be changed or disabled in `shinobido2.ini` under `[controls]`.
