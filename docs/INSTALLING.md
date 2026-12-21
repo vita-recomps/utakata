@@ -322,6 +322,12 @@ setup says "Already built" at once. Its setup also takes the update, the add-on 
 * **Settings:** F1, or Select (Back/View) held for a second on a gamepad,
   opens the settings menu over the paused game. Everything is also in
   `shinobido2.ini`, which can be edited by hand.
+* **Quick exit.** Press F4 or hold both stick buttons (L3 + R3) on one
+  controller for a second. Cross or Enter quits and discards unsaved
+  progress. Circle or Esc resumes the game. To remap either shortcut,
+  edit `quick_exit_key = F4` or `quick_exit_combo = leftstick+rightstick`
+  under `[controls]` in `shinobido2.ini` and restart. Set either to `none`
+  to disable it.
 * **Controls:** the Controls page lets you rebind keys and gamepad buttons,
   including triggers, with two inputs per Vita button. The Game page has
   independent left and right stick sensitivity.
