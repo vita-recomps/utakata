@@ -10,17 +10,16 @@ full notes are on the [releases page](https://github.com/vita-recomps/utakata/re
 
 * Press **F4** or hold **L3 + R3** for one second to open an exit prompt.
   Confirm with Cross or Enter, or resume with Circle or Esc. Both shortcuts
-  can be changed or disabled in `shinobido2.ini`.
+  can be changed or disabled in `shinobido2.ini` under `[controls]`.
 * On Android, **Settings → Game → Manage add-ons** opens setup to install
   DLC or mods. The game asks for confirmation before exiting.
 
 ### Fixed
 
-* Fixed an Android Vulkan freeze at **60 and 90 Hz** where the picture
-  stopped updating while the game kept running
-  ([#5](https://github.com/vita-recomps/utakata/issues/5)). This update
-  backports Vulkan swapchain semaphore and queue-locking fixes, uses
-  `FIFO` for Android VSync, and includes upstream memory-leak fixes.
+* Backported fixes for the Android Vulkan display freeze at **60 and 90 Hz**
+  ([#5](https://github.com/vita-recomps/utakata/issues/5)). This update fixes
+  swapchain semaphore reuse and queue locking, uses `FIFO` for Android
+  VSync, and includes upstream memory-leak fixes.
 * **Setup now refuses an update unpacked over the game**
   ([#10](https://github.com/vita-recomps/utakata/issues/10)): a dump merged
   with its update carries the update's `param.sfo` beside the game's files;
@@ -30,6 +29,8 @@ full notes are on the [releases page](https://github.com/vita-recomps/utakata/re
   the update in `patch/`, and leaves existing content alone.
 * Windows Remote Desktop sessions prefer Vulkan Immediate presentation
   over FIFO to avoid capping the game below 60 FPS.
+* Crash logging flushes queued messages and falls back to the system log
+  if the normal log cannot be flushed.
 
 ### Changed
 
