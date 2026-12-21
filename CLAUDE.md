@@ -55,8 +55,15 @@ owner's machine-specific notes, kept in a private repo.
   * `.github/workflows/release.yml` calls the shared reusable workflow
     `vita-recomps/vita-recomp-kit/.github/workflows/release-reusable.yml@main`.
   * Rolling sync PRs (`sync/vita3k`, `sync/recomp`) are opened automatically
-    when shared branches advance. Label cross-project issues `shared` for
-    triage on the shared GitHub Project board.
+    when shared branches advance. Merge open sync PRs before releasing, and
+    close any redundant auto-opened sync PR on the active repo after pinning
+    the submodule directly on `main`.
+  * Prefix shared submodule commit subjects by layer (`game-frontend:`,
+    `Vulkan:`, `install:`, `setup:`, `tools:`) and game-specific commits by
+    game (`utakata:`/`shinobido2:`, `ss-delta:`, `re-nova:`) so
+    `fleet-audit.py` filters shared vs. game-specific changes accurately.
+  * Label cross-project issues `shared` for triage on the shared GitHub
+    Project board.
 - Build: `python -I third_party/recomp/tools/build-vita3k.py` (from the
   repo root; finds MSVC with vswhere and Qt in `C:\Qt`) →
   `build/vita3k/bin/RelWithDebInfo/` with `shinobido2.exe`, `ss-delta.exe`
