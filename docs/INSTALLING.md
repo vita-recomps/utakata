@@ -160,6 +160,8 @@ free space while it builds.
    `.pkg` with its licence file (`work.bin` or `.rif`), the matching 1.02 update's
    `.pkg`, and the add-on's `.pkg` with its licence if you have it; or a
    decrypted dump as a `.zip` or `.vpk` (zip a dumped folder first).
+   For NoNpDrm dumps, keep the game's `app/` and the update's `patch/` in
+   separate ZIPs and select the game first.
 3. Start **Shinobido 2**. Its setup screen asks for the files: **Add the
    game's files** (the game's `.pkg`), then **Add a licence** (its
    `work.bin`); the same for the update's `.pkg` (it needs no licence) and
@@ -185,8 +187,12 @@ saves come in through the app: long-press the **Shinobido 2** icon,
 **Import a Vita save**, and pick the decrypted save's folder from VitaShell,
 Apollo or another install (`PCSE00015` for US, `PCSB00049` for EU or `PCSH00001` for Asia)
 or a `.zip` of it. Each save goes to its own slot; the saves it replaces
-are kept in `shinobido2/save-backups/`. The same menu has **Add an
-add-on** for the Mirror Spirits add-on.
+are kept in `shinobido2/save-backups/`.
+
+**Add-ons and mods.** Open **Settings → Game → Manage add-ons** and confirm
+to exit to setup. Choose **Add an add-on or mod…**, then **Play** when
+installation is complete. You can also long-press the **Shinobido 2**
+launcher icon and tap **Add an add-on**.
 
 **On-screen controls.** Without a gamepad (a phone), the game shows the
 Vita's buttons, D-pad and both sticks on the touchscreen, a **CROUCH**

@@ -4,16 +4,23 @@ The changes in each release of utakata. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/utakata/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
-## Unreleased
+## 0.5.1 (unreleased)
 
 ### Added
 
 * Press **F4** or hold **L3 + R3** for one second to open an exit prompt.
   Confirm with Cross or Enter, or resume with Circle or Esc. Both shortcuts
   can be changed or disabled in `shinobido2.ini`.
+* On Android, **Settings → Game → Manage add-ons** opens setup to install
+  DLC or mods. The game asks for confirmation before exiting.
 
 ### Fixed
 
+* Fixed an Android Vulkan freeze at **60 and 90 Hz** where the picture
+  stopped updating while the game kept running
+  ([#5](https://github.com/vita-recomps/utakata/issues/5)). This update
+  backports Vulkan swapchain semaphore and queue-locking fixes, uses
+  `FIFO` for Android VSync, and includes upstream memory-leak fixes.
 * **Setup now refuses an update unpacked over the game**
   ([#10](https://github.com/vita-recomps/utakata/issues/10)): a dump merged
   with its update carries the update's `param.sfo` beside the game's files;
@@ -21,6 +28,13 @@ full notes are on the [releases page](https://github.com/vita-recomps/utakata/re
   install deleted the patch that was already there. The installer now
   recognizes the mix, says that NoNpDrm dumps keep the game in `app/` and
   the update in `patch/`, and leaves existing content alone.
+* Windows Remote Desktop sessions prefer Vulkan Immediate presentation
+  over FIFO to avoid capping the game below 60 FPS.
+
+### Changed
+
+* Switched utakata's license to MITNC-1.0.
+* Added Android to the README banner.
 
 ## 0.5.0 (2026-12-13)
 
@@ -42,12 +56,6 @@ full notes are on the [releases page](https://github.com/vita-recomps/utakata/re
 * Saving over an imported read-only save no longer crashes the game.
 * Synced the shared runtime with SS Delta v0.8.0, including Android motion
   input after display rotation and handling of missing video player handles.
-* **Android Vulkan graphics no longer freeze on 60/90 Hz displays while the
-  game keeps running** ([#5](https://github.com/vita-recomps/utakata/issues/5)):
-  backported upstream Vita3K's Vulkan swapchain semaphore and queue-locking
-  fixes, switched Android VSync to `FIFO` (so toggling VSync switches between
-  `FIFO` and `Mailbox`), and included upstream memory-leak fixes.
-
 * **Android setup no longer trips over a picked file that is gone**
   ([#6](https://github.com/vita-recomps/utakata/issues/6)): the files picked
   for setup are kept between attempts, so a file deleted or moved since it
