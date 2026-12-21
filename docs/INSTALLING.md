@@ -134,7 +134,7 @@ Vita's front touchscreen.
 
 ## macOS (Apple Silicon)
 
-1. Download `utakata-<version>-macos.tar.gz` and open it (Archive Utility
+1. Download `utakata-<version>-macos.zip` and open it (Archive Utility
    unpacks it).
 2. Double-click **Shinobido 2 - Revenge of Zen.app** in the folder. macOS
    refuses it the first time, as it does anything downloaded that isn't

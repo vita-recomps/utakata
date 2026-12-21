@@ -34,6 +34,8 @@ full notes are on the [releases page](https://github.com/vita-recomps/utakata/re
 
 ### Changed
 
+* macOS releases use ZIP archives that preserve executable permissions
+  and symbolic links.
 * Switched utakata's license to MITNC-1.0.
 * Added Android to the README banner.
 

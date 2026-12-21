@@ -524,30 +524,33 @@ jobs:
           fi
           python -I third_party/recomp/tools/make-setup.py build third_party/recomp/tools/setup-macos.json \
             --project . --bin build/vita3k-games/bin/RelWithDebInfo --out build/release/utakata \
-            "$@" --zip --archive "build/release/$name"
+            "$@"
           for file in setup_strings.json setup_i18n.py; do
             cmp "build/release/utakata/setup/kit/tools/$file" "third_party/recomp/tools/$file"
           done
-          tgz="build/release/$name.tar.gz"
-          (cd build/release && shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256")
-          echo "TGZ=$tgz" >> "$GITHUB_ENV"
+          # Store symlinks as links so the bundled Python layout survives extraction.
+          (cd build/release && zip -qry "$name.zip" utakata && shasum -a 256 "$name.zip" > "$name.zip.sha256")
+          echo "ZIP=build/release/$name.zip" >> "$GITHUB_ENV"
 
       - name: Test the shipped macOS toolchain
         timeout-minutes: 8
-        run: build/release/utakata/setup/python/bin/python3 -I third_party/recomp/recomp/tests/smoke_module.py build/release/utakata/setup/toolchain
+        run: |
+          unzip -q "$ZIP" -d build/unpacked
+          test -x "build/unpacked/utakata/Shinobido 2 - Revenge of Zen.app/Contents/MacOS/shinobido2"
+          build/unpacked/utakata/setup/python/bin/python3 -I third_party/recomp/recomp/tests/smoke_module.py build/unpacked/utakata/setup/toolchain
 
       - uses: actions/attest-build-provenance@v3
         timeout-minutes: 10
         with:
-          subject-path: ${{ env.TGZ }}
+          subject-path: ${{ env.ZIP }}
 
       - uses: actions/upload-artifact@v7
         timeout-minutes: 10
         with:
           name: setup-macos
           path: |
-            ${{ env.TGZ }}
-            ${{ env.TGZ }}.sha256
+            ${{ env.ZIP }}
+            ${{ env.ZIP }}.sha256
 
   release:
     if: github.event_name == 'push' && github.ref_type == 'tag'

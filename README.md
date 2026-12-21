@@ -122,7 +122,7 @@ It unpacks to the game's folder, `utakata`, with one program to start:
 |---|---|---|
 | Windows 10/11, x64 | `utakata-<version>-windows.zip` | `shinobido2.exe` |
 | Linux x64, Steam Deck | `utakata-<version>-linux.tar.gz` | `shinobido2.x86_64` |
-| macOS 13.3+, Apple Silicon | `utakata-<version>-macos.tar.gz` | `Shinobido 2 - Revenge of Zen.app` |
+| macOS 13.3+, Apple Silicon | `utakata-<version>-macos.zip` | `Shinobido 2 - Revenge of Zen.app` |
 | Android 9+, 64-bit ARM | `utakata-<version>-android.apk` | **Shinobido 2** (install the APK) |
 
 The first start builds the game from your own dump with its region's update.
