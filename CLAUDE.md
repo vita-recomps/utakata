@@ -35,13 +35,28 @@ owner's machine-specific notes, kept in a private repo.
   NVIDIA checks). PowerShell for Windows-native commands; Bash (Git Bash)
   is also available.
 - Submodules: `third_party/vita3k` (the fork, branch `games`: the
-  integration branch both game repos track) and `third_party/recomp`
-  (vita-recomp-kit, the shared toolchain, `main`). Their URLs in
-  `.gitmodules` are relative (`../vita3k`), so they resolve next to wherever
-  this repo was cloned from. After `git submodule update --init`, the fork's
-  own submodules need `git submodule update --init --recursive` inside it.
-  Commit and push inside a submodule first, then commit the new pointer
-  here. The fork's `upstream` remote is Vita3K on GitHub.
+  integration branch all sibling game repos track) and `third_party/recomp`
+  (vita-recomp-kit, the shared toolchain, `main`). Shared `game-frontend::Profile`
+  capabilities default to **opt-out** (guarded by the `profile_parity` CTest)
+  so sibling games inherit them automatically on submodule update. Their URLs
+  in `.gitmodules` are relative (`../vita3k`), so they resolve next to
+  wherever this repo was cloned from. After `git submodule update --init`,
+  the fork's own submodules need `git submodule update --init --recursive`
+  inside it. Commit and push inside a submodule first, then commit the new
+  pointer here. The fork's `upstream` remote is Vita3K on GitHub.
+- Cross-project audit & releases (`fleet-audit.py`):
+  * Run `python -I third_party/recomp/tools/fleet-audit.py status` (local
+    sibling checkouts) or `--github` (queries `vita-recomps` via `gh api`) to
+    see lagging shared commits across `ss-delta`, `utakata`, and `re-nova` and
+    inspect the `Profile` capability matrix.
+  * Before tagging `v*`, run `python -I third_party/recomp/tools/fleet-audit.py
+    pre-release --project . --fetch --fail-if-behind` (add `--markdown` to
+    draft the shared `CHANGELOG.md` / release notes section).
+  * `.github/workflows/release.yml` calls the shared reusable workflow
+    `vita-recomps/vita-recomp-kit/.github/workflows/release-reusable.yml@main`.
+  * Rolling sync PRs (`sync/vita3k`, `sync/recomp`) are opened automatically
+    when shared branches advance. Label cross-project issues `shared` for
+    triage on the shared GitHub Project board.
 - Build: `python -I third_party/recomp/tools/build-vita3k.py` (from the
   repo root; finds MSVC with vswhere and Qt in `C:\Qt`) →
   `build/vita3k/bin/RelWithDebInfo/` with `shinobido2.exe`, `ss-delta.exe`
