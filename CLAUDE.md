@@ -31,8 +31,7 @@ owner's machine-specific notes, kept in a private repo.
 
 ## Environment
 
-- Developed on Windows 11 (an AMD Radeon 760M PC; an RTX 4090 PC for
-  NVIDIA checks). PowerShell for Windows-native commands; Bash (Git Bash)
+- Developed on Windows 11. PowerShell for Windows-native commands; Bash (Git Bash)
   is also available.
 - Submodules: `third_party/vita3k` (the fork, branch `games`: the
   integration branch all sibling game repos track) and `third_party/recomp`
@@ -64,7 +63,12 @@ owner's machine-specific notes, kept in a private repo.
     `fleet-audit.py` filters shared vs. game-specific changes accurately.
   * Label cross-project issues `shared` for triage on the shared GitHub
     Project board.
-- Build: `python -I third_party/recomp/tools/build-vita3k.py` (from the
+- Games-only build: append `--games-only --target shinobido2` to the build
+  command below for `build/vita3k-games` without Qt. Verify local fixtures
+  and saves before relying on any historical test path below. The pinned
+  driver derives its pipe from the executable path and guards overlapping
+  launches. Check for active sessions first.
+- Full Qt build: `python -I third_party/recomp/tools/build-vita3k.py` (from the
   repo root; finds MSVC with vswhere and Qt in `C:\Qt`) →
   `build/vita3k/bin/RelWithDebInfo/` with `shinobido2.exe`, `ss-delta.exe`
   and `Vita3K.exe`. A full build takes ~10 min; `--target shinobido2` for
@@ -106,8 +110,7 @@ owner's machine-specific notes, kept in a private repo.
   `tools/xref.py` explores the ELF (disassembly with names, callers,
   strings).
 - Long runs: log memory with `powershell -NoProfile -File
-  tools/memwatch.ps1 -Out <csv> [-Minutes 30]` alongside (the game holds
-  ~1.6 GB; the machine has 14 GB). Don't overlap long runs with builds of
+  tools/memwatch.ps1 -Out <csv> [-Minutes 30]` alongside (check available memory first). Don't overlap long runs with builds of
   generated code (6 jobs ≈ 3 GB). `tools/sfx-soak.py <dist> <cycles>`
   measures sound effects over mission restarts.
 - Stopping a background shell that runs a `v3kdrive.py` loop leaves its

@@ -1,5 +1,13 @@
 # 03 — Plan
 
+## Release status
+
+[0.5.1](../CHANGELOG.md) shipped on 2026-12-21 with the trophy viewer,
+quick exit, Android add-on management and Vulkan fixes. The macOS
+download is now a ZIP. Windows and AYN Thor checks covered the release.
+Retesting on the reported Moto / Adreno 6xx hardware remains open.
+The phase records below preserve their original test scope.
+
 Same rules as ss-delta. Every phase has an **exit criterion**, and a phase
 is done when that criterion is met, not when its tasks are ticked.
 

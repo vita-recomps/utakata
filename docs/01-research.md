@@ -480,7 +480,7 @@ vector at `+0x10`. A static reading took widget id 4 for the eye stack
 with eyes on screen, its count stayed 0 and its element positions 0, 0:
 widget 4 is not the eye stack (**hypothesis**: the on-target cursors).
 The touch binding therefore finds the eyes in the picture
-([Caution binding](02-baseline.md#caution-binding)).
+([Caution binding](02-baseline.md#caution-binding-phase-7-2026-10-14)).
 
 **Sound effects** (static reading of the 1.02 eboot, 2026-10-14, checked
 at run time where noted). The racks (`0x8122b5bc`) hold Template1 and
