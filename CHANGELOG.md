@@ -4,7 +4,16 @@ The changes in each release of utakata. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/utakata/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
-## 0.5.1 (unreleased)
+## Unreleased
+
+### Added
+
+* Added a hold-to-speed-up button (**F3** by default, configurable key or
+  gamepad button/chord in `shinobido2.ini`, and live **2x / 3x / 4x**
+  **Speed-up factor** in **Controls** settings). Automatically disengages
+  during menus and system dialogs.
+
+## 0.5.1 (2026-12-21)
 
 ### Added
 
